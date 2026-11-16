@@ -128,6 +128,22 @@ menu = { holdUntilReady = true, holdMusic = true, buttonFont = GMT_ButtonFont },
 
 `menu.buttonFontCheck` names the font's atlas. MTF only switches when that texture loads, falling back to vanilla instead of drawing nothing if the font file is missing. Ship the fonts in `media/fonts/EN/`. **The font file names are fixed** (`mainfont.fnt` and `mainfont2.fnt`, with their atlases) and cannot be prefixed. See [Files MTF Finds by Name](reference.md#files-mtf-finds-by-name).
 
+### Making a Font from a .ttf or .otf File
+
+Build 42 draws text with bitmap fonts. A bitmap font is a `.fnt` file (the glyph positions, in the AngelCode text format) and a PNG atlas (the glyphs). The game cannot load a `.ttf` or `.otf` directly, so convert it first.
+
+1. Open a free bitmap font generator that exports the AngelCode format with PNG output, such as [SnowB Bitmap Font](https://snowb.org/) (in the browser) or [AngelCode BMFont](https://www.angelcode.com/products/bmfont/). Choose the text `.fnt` format.
+2. Load the font file and generate the glyph atlas. Check that the `.fnt` opens as plain text and starts with lines such as `info face=...`.
+3. Name the files `mainfont.fnt` and `mainfont_0.png` for the `MainMenu1` slot, or `mainfont2.fnt` and `mainfont2_0.png` for `MainMenu2`. The atlas name must match the `page file=` line inside the `.fnt`.
+4. Generate five sizes, one for each Font Size option in the game's Settings. Place the smallest in `media/fonts/EN/` and the others in `media/fonts/EN/1x`, `2x`, `3x` and `4x`, each with the same file names.
+5. Set `menu.buttonFont` to `"MainMenu1"` (or `"MainMenu2"`) and `menu.buttonFontCheck` to the atlas path, for example `"media/fonts/EN/mainfont_0.png"`.
+6. Include the font's licence text in the Mod. Open fonts such as the SIL Open Font License ones need it shipped alongside.
+
+The Menu Theme Template ships two fonts set up this way (Pixelify Sans and Germania One) and a Menu Font Setting that switches between them.
+
+!!! warning
+    Only one Mod's `mainfont.fnt` can be active. If two Mods ship the same font file name, the one that loads last replaces the other, whichever Theme is active.
+
 ---
 
 ## Holding the Menu for an Intro

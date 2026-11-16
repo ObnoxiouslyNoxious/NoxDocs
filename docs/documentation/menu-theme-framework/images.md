@@ -30,6 +30,8 @@ backgrounds = MenuThemeFramework.discoverImages("media/ui/backgrounds/bg_%d.png"
 
 `discoverImages(pattern, maxCount)` tries `bg_1.png`, `bg_2.png` and so on and stops at the first missing one (or at 99 when `maxCount` is left out). It loads each file it finds. Probe only Images the Theme will show.
 
+A list with one path shows that Image still, with no cycling or transition. This is the way to switch the built-in Slideshow off. A Theme that draws its own Images in `render.background` (such as the Menu Theme Template) decides this itself. The Template draws a single entry in `BG_IMAGES` still.
+
 Timing and transition come from `Config` and the Player's Slideshow Animation Setting in Menu Theme Settings:
 
 | Key | Default |
