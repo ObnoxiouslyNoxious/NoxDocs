@@ -8,7 +8,7 @@
 
 [:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3728275018)
 
-**Recommended Build:** 42.15+
+**Recommended Build:** 42.19+
 
 </div>
 
@@ -58,11 +58,11 @@ Found under the **Zombies Have Money** tab in the Custom Sandbox options.
 
 | Setting | Default | Range | Description |
 |:---|:---:|:---:|:---|
-| Money Drop Chance (%) | 50 | 0-100 | Chance a Zombie drops Money on death |
+| Money Drop Chance (%) | 50 | 0-100 | Chance a Zombie drops Money on death. Accepts decimals, for example 0.5 |
 | Minimum Bills | 5 | 1-100 | Fewest Money items in a drop |
 | Maximum Bills | 30 | 1-100 | Most Money items in a drop |
 | Enable Money Bundles | Off | On/Off | Lets Zombies drop Money Bundles |
-| Money Bundle Drop Chance (%) | 5 | 0-100 | Chance a Zombie drops Money Bundles on death |
+| Money Bundle Drop Chance (%) | 5 | 0-100 | Chance a Zombie drops Money Bundles on death. Accepts decimals |
 | Minimum Bundles | 1 | 1-100 | Fewest Money Bundles in a drop |
 | Maximum Bundles | 1 | 1-100 | Most Money Bundles in a drop |
 
@@ -76,11 +76,11 @@ Found under the **Zombies Have Money** tab in the Custom Sandbox options.
 
 | Build | SP | Hosted MP | Dedicated MP |
 |:---:|:---:|:---:|:---:|
-| 42.15+ | ✅ | ✅ | ✅ |
+| 42.19+ | ✅ | ✅ | ✅ |
 | 41 | ❌ | ❌ | ❌ |
 
-!!! note "Earlier Build 42 Versions"
-    Builds of 42 before 42.15 still run the Mod, but the Sandbox Settings screen shows untranslated setting names.
+!!! note "Supported Build"
+    Build 42.19+
 
 !!! success "Is this Mod safe to add to or remove from existing Saves?"
     Yes. Money already looted from Zombies stays in the Save after removal.

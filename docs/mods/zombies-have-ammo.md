@@ -8,7 +8,7 @@
 
 [:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3728283972)
 
-**Recommended Build:** 42.15+
+**Recommended Build:** 42.19+
 
 </div>
 
@@ -81,10 +81,10 @@ Settings are split across five tabs in the Custom Sandbox options.
 
 | Setting | Default | Range | Description |
 |:---|:---:|:---:|:---|
-| Ammo Drop Chance (%) | 25 | 0-100 | Chance a Zombie drops Ammo on death |
+| Ammo Drop Chance (%) | 25 | 0-100 | Chance a Zombie drops Ammo on death. Accepts decimals, for example 0.5 |
 | Minimum / Maximum Ammo | 1 / 5 | 1-100 | Loose rounds in a drop |
 | Enable Ammo Packs | Off | On/Off | Lets a drop be an Ammo Box instead of loose rounds |
-| Ammo Pack Drop Chance (%) | 10 | 0-100 | Of the drops that happen, the chance it is an Ammo Box |
+| Ammo Pack Drop Chance (%) | 10 | 0-100 | Of the drops that happen, the chance it is an Ammo Box. Accepts decimals |
 | Minimum / Maximum Ammo Packs | 1 / 2 | 1-20 | Ammo Boxes in a box drop |
 | Boost Ammo Chance for Uniformed Zombies | Off | On/Off | Turns on the [Uniformed Zombie Boost](#uniformed-zombie-boost) |
 | Uniformed Zombie Ammo Boost (%) | 50 | 0-200 | Added to the Ammo Drop Chance and the Ammo Pack Drop Chance of Uniformed Zombies (25% + 50% = 75% by default) |
@@ -188,11 +188,11 @@ The 14.5mm, 30mm and 105mm rounds have no Ammo Box item and always drop loose.
 
 | Build | SP | Hosted MP | Dedicated MP |
 |:---:|:---:|:---:|:---:|
-| 42.15+ | ✅ | ✅ | ✅ |
+| 42.19+ | ✅ | ✅ | ✅ |
 | 41 | ❌ | ❌ | ❌ |
 
-!!! note "Earlier Build 42 Versions"
-    Builds of 42 before 42.15 still run the Mod, but the Sandbox Settings screen shows untranslated setting names.
+!!! note "Supported Build"
+    Build 42.19+
 
 !!! success "Is this Mod safe to add to or remove from existing Saves?"
     Yes. Ammo already looted from Zombies stays in the Save after removal.

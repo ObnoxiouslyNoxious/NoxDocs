@@ -8,7 +8,7 @@
 
 [:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3822786582)
 
-**Recommended Build:** 42.21+
+**Recommended Build:** 42.19+
 
 </div>
 
@@ -62,7 +62,7 @@ GNC Starting Clothes has no settings.
 
 | Build | SP | Hosted MP | Dedicated MP |
 |:---:|:---:|:---:|:---:|
-| 42.21+ | ✅ | ✅ | ✅ |
+| 42.19+ | ✅ | ✅ | ✅ |
 | 41 | ❌ | ❌ | ❌ |
 
 !!! success "Is this Mod safe to add to or remove from existing Saves?"

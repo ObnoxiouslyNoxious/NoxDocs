@@ -8,7 +8,7 @@
 
 [:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3728443049)
 
-**Recommended Build:** 42.15+
+**Recommended Build:** 42.19+
 
 </div>
 
@@ -65,19 +65,19 @@ Found under the **Zombies Have Smokes** tab in the Custom Sandbox options.
 |:---|:---:|:---:|:---|
 | Enable Cigarettes | On | On/Off | Master toggle for Cigarette drops (loose and Packs) |
 | Enable Cigarette Packs | On | On/Off | Lets a Cigarette drop be a Pack instead of loose Cigarettes |
-| Cigarette Drop Chance (%) | 30 | 1-100 | Chance a Zombie drops Cigarettes on death |
+| Cigarette Drop Chance (%) | 30 | 0.01-100 | Chance a Zombie drops Cigarettes on death. Accepts decimals |
 | Cigarette Pack Drop Chance (%) | 15 | 1-100 | Chance a Cigarette drop is a Pack rather than loose Cigarettes |
 | Minimum / Maximum Cigarettes | 1 / 3 | 1-100 | Number of loose Cigarettes when the drop is not a Pack |
 | Enable Chewing Tobacco | On | On/Off | Lets Zombies drop Chewing Tobacco |
-| Chewing Tobacco Drop Chance (%) | 2 | 1-100 | Chance a Zombie drops Chewing Tobacco on death |
+| Chewing Tobacco Drop Chance (%) | 2 | 0.01-100 | Chance a Zombie drops Chewing Tobacco on death. Accepts decimals |
 | Enable Tobacco Pouch | On | On/Off | Lets Zombies drop a Tobacco Pouch with Rolling Papers and a Lighter or Matches |
-| Tobacco Pouch Drop Chance (%) | 2 | 1-100 | Chance a Zombie drops a Tobacco Pouch on death |
+| Tobacco Pouch Drop Chance (%) | 2 | 0.01-100 | Chance a Zombie drops a Tobacco Pouch on death. Accepts decimals |
 | Enable Cigarette Cartons | Off | On/Off | Lets Zombies drop a Cigarette Carton |
-| Cigarette Carton Drop Chance (%) | 1 | 1-100 | Chance a Zombie drops a Cigarette Carton on death |
+| Cigarette Carton Drop Chance (%) | 1 | 0.01-100 | Chance a Zombie drops a Cigarette Carton on death. Accepts decimals |
 | Enable Cigars | Off | On/Off | Lets Zombies drop a Cigar with a Lighter or Matches |
-| Cigar Drop Chance (%) | 2 | 1-100 | Chance a Zombie drops a Cigar on death |
+| Cigar Drop Chance (%) | 2 | 0.01-100 | Chance a Zombie drops a Cigar on death. Accepts decimals |
 | Enable Cigarillos | Off | On/Off | Lets Zombies drop a Cigarillo with a Lighter or Matches |
-| Cigarillo Drop Chance (%) | 3 | 1-100 | Chance a Zombie drops a Cigarillo on death |
+| Cigarillo Drop Chance (%) | 3 | 0.01-100 | Chance a Zombie drops a Cigarillo on death. Accepts decimals |
 
 !!! note "Minimum Higher than Maximum"
     If Minimum Cigarettes is set higher than Maximum Cigarettes by mistake, the Mod swaps the two values to prevent an error.
@@ -86,11 +86,11 @@ Found under the **Zombies Have Smokes** tab in the Custom Sandbox options.
 
 | Build | SP | Hosted MP | Dedicated MP |
 |:---:|:---:|:---:|:---:|
-| 42.15+ | ✅ | ✅ | ✅ |
+| 42.19+ | ✅ | ✅ | ✅ |
 | 41 | ❌ | ❌ | ❌ |
 
-!!! note "Earlier Build 42 Versions"
-    Builds of 42 before 42.15 still run the Mod, but the Sandbox Settings screen shows untranslated setting names.
+!!! note "Supported Build"
+    Build 42.19+
 
 !!! success "Is this Mod safe to add to or remove from existing Saves?"
     Yes. Tobacco products already looted from Zombies stay in the Save after removal.

@@ -49,6 +49,11 @@ Singleplayer Players filter their own Spawn Pool with the Random Spawn Locations
 - Changes an Admin applies on a server reach Clients without a reconnect
 - Admin Map with a TELEPORT button: Right-click a Location to drop a pin, then teleport to it
 
+**Mod Options**
+
+- Reset Map Knowledge on Character Death: a new Character spawning into an existing World starts with no Map Knowledge from the previous Character
+- Clear Map Annotations on Character Death: Map Annotations and Symbols the previous Character placed are wiped
+
 **Spawn Handling**
 
 - Players spawn directly on their Spawn Point
@@ -216,11 +221,20 @@ The [Supported Map Mods Collection](https://steamcommunity.com/sharedfiles/filed
 
 Random Spawn Locations supports **28 Minutes Later** (hospitals and medical centres), **A Really CD DA** and **Winter Is Coming** (the Residential pool) and **Top of the World** (skyscrapers in Louisville). In A Really CD DA and Winter Is Coming the Mod picks the Location first and the Spawn Point second, giving every Location an equal chance instead of favouring Locations with many Spawn Points such as Louisville. 28 Minutes Later adds a **Use Hospital Patient Outfit** option (default On) to Character Creation, limiting the clothing to a Hospital Gown, Slippers and Socks. Untick it to choose any clothing.
 
-### Deprecated Sandbox Options
+### Mod Options
 
-!!! warning "The Sandbox Options Are Deprecated"
+Both options are in the game's Mod Options screen under **Random Spawn Locations** and both are **Off** by Default.
 
-    The Sandbox tabs (**Random Spawn - Presets**, **Locations**, **Types** and **Map Mods**) are deprecated and will be removed in a future update. Existing Sandbox values are carried over into the Random Spawn Locations UI the first time it opens. Changing them afterwards has no effect. Set the filters in the Random Spawn Admin Menu instead.
+| Setting | Default | Description |
+|:---|:---:|:---|
+| Reset Map Knowledge on Character Death | `Off` | When On, a new Character spawning into an existing World starts with no Map Knowledge, and the previous Character's explored areas are reset |
+| Clear Map Annotations on Character Death | `Off` | When On, Map Annotations and Symbols are wiped at Character Death and do not carry over to a new Character |
+
+### Removed Sandbox Options
+
+!!! warning "The Sandbox Options Were Removed"
+
+    The Sandbox tabs (**Random Spawn - Presets**, **Locations**, **Types** and **Map Mods**) no longer exist. Set the filters in the Random Spawn Locations panel on the 'Select Spawn Location' screen (Singleplayer) or in the Random Spawn Admin Menu (Multiplayer). Saves and Servers that already ran version 2.0.0 or later keep their selection. Servers that never ran 2.0.0 or later start from the Defaults. A Singleplayer Save made with the old Sandbox settings logs a harmless 'unknown SandboxOption' warning once on its first load.
 
 ## Compatibility
 
@@ -253,7 +267,10 @@ Random Spawn Locations supports **28 Minutes Later** (hospitals and medical cent
     Check the server console for "Spawn not in building" errors and report the IDs on the Workshop page or in Nox's Discord Server.
 
 !!! question "Do changes apply while the server is running?"
-    Yes. Changes made in the Random Spawn Admin Menu and applied with **Apply** take effect immediately and are sent to every Client. Changes to the deprecated Sandbox options have no effect.
+    Yes. Changes made in the Random Spawn Admin Menu and applied with **Apply** take effect immediately and are sent to every Client.
+
+!!! question "Where does the server save the Spawn Filter?"
+    In `Zomboid\Lua\RandomSpawnLocations\Server\<ServerName>\`, one folder for each Server. A computer running several Servers keeps a separate Spawn Filter for each. Existing Servers keep their selection: the file is copied across automatically on the first server start, and the old file is left where it is and no longer read.
 
 !!! question "Why can't Next be pressed on the 'Select Spawn Location' screen?"
     Next is disabled while the Random Spawn Locations panel is open or while the selection is not valid. Pick at least one Preset or Type. The tooltip on Next explains what is missing.
