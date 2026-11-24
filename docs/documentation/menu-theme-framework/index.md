@@ -53,7 +53,7 @@ MTF controls the Mechanism of each Feature. The Theme controls its Design.
 | **Audio and Settings** | Music playback (playlist, fades, resume across a Lua reload), UI Sounds, Settings and the Menu Theme Settings window | Which Tracks to use and the Theme's own Settings |
 | **Painter Slots** | Stencils, texture loading, text fitting and the drift helper | What gets drawn in the Slots, such as Graphics, overlays, text, shapes and Video |
 
-Only one Theme can be active at a time. The first Theme to register wins. Any other is ignored and listed in the Menu Theme Settings window as inactive. With no Theme installed, MTF does nothing and the vanilla Main Menu looks and sounds untouched.
+Several Themes can be installed but only one runs at a time. Every Theme registers, and the Player picks the one that runs from the Theme dropdown in the Menu Theme Settings window. Until the Player picks, the first Theme to register runs. Changing the Theme reloads Lua. With no Theme installed, MTF does nothing and the vanilla Main Menu looks and sounds untouched.
 
 ---
 

@@ -55,6 +55,8 @@ The Logo and the Buttons can animate in. By default the Logo does not slide and 
 | `logo.slide` | number | `0` | How far above its place the Logo starts, as a fraction of its own height, while it fades in (0 = no slide) |
 | `logo.place` | function or `false` | `false` (off) | `function(ctx, w, h, uiScale) return x, y end`: where the Logo goes. `false` keeps vanilla's own spot |
 | `logo.path` | function or `false` | `false` (off) | `function(ctx)` returning a Logo texture path (for example picked by a Setting), or `nil` for the normal Logo |
+| `logo.minScale` | number | `50` | The lowest value of the **Logo Size** slider in Menu Theme Settings, as a percentage of the Logo's own size |
+| `logo.maxScale` | number | `150` | The highest value of the **Logo Size** slider, as a percentage of the Logo's own size. The drawn Logo is held to this range |
 | `reveal.waitForLayout` | boolean | `true` | Hold the vanilla Buttons (drawn at zero opacity) until the Layout's geometry has stopped changing. They never show compacted and then grow. This is a mechanism rather than a look, which is why it defaults to on |
 | `reveal.settleMs` | number | `100` | How long the geometry must stay unchanged before the Buttons appear (ms) |
 | `reveal.maxHoldMs` | number | `6000` | Never hold longer than this, whatever the geometry does (ms) |

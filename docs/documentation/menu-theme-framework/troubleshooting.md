@@ -8,14 +8,14 @@ Where to look when a Theme misbehaves, the fixes for the common symptoms and the
 
 ## Debugging
 
-Problems a Player should put in a bug report (a Video that cannot open, a missing Logo or font, a Track that will not play, an unknown blend mode) print as `[MTF][WARNING]` lines **even with debug off**. `MTF_warn` and `MTF_warnOnce` do this for MTF. Give the Theme the same helper. Never hide a real warning behind a debug flag.
+Problems a Player should put in a bug report (a Video that cannot open, a missing Logo or font, a Track that will not play, an unknown blend mode) print as `[MTF][WARNING]` lines. `MTF_warn` and `MTF_warnOnce` do this for MTF. Give the Theme the same helper. Never hide a real warning behind a debug flag.
 
-Set `MenuThemeFramework.Config.DEBUG = true` while developing and read the console (`Zomboid/console.txt`). MTF logs registration, the Main Menu lifecycle, holds and releases, the Buttons panel, Music, Video and Settings as `[MTF][DEBUG][SUBSYSTEM]` lines. Errors and warnings print as `[MTF][ERROR]` and `[MTF][WARNING]` regardless of the switch. `DEBUG` cannot be set through `registerTheme`'s `config` table.
+Set `MenuThemeFramework.Config.DEVMODE = true` while developing and read the console (`Zomboid/console.txt`). MTF logs registration, the Main Menu lifecycle, holds and releases, the Buttons panel, Music, Video and Settings as `[MTF][DEV][SUBSYSTEM]` lines. Errors and warnings print as `[MTF][ERROR]` and `[MTF][WARNING]` regardless of the switch. `DEVMODE` cannot be set through `registerTheme`'s `config` table.
 
-Print the Theme's own debug lines through the same switch with `ctx.dprint(fmt, ...)`. For a tag of its own, give the Theme an `[ABBR]_Config.DEBUG` flag and an `[ABBR]_dprint` helper (RDR Menu Theme's `shared/RMT_Config.lua` is a small example).
+Print the Theme's own debug lines through the same switch with `ctx.dprint(fmt, ...)`. For a tag of its own, give the Theme an `[ABBR]_Config.DEVMODE` flag and an `[ABBR]_dprint` helper (RDR Menu Theme's `shared/RMT_Config.lua` is a small example).
 
-!!! warning "Ship with Debug Off"
-    `DEBUG = false` in anything uploaded.
+!!! warning "Ship with DEVMODE Off"
+    `DEVMODE = false` in anything uploaded.
 
 ---
 
@@ -28,9 +28,9 @@ Print the Theme's own debug lines through the same switch with `ctx.dprint(fmt, 
 | **Music never advances** | That Track has no `lengthMs`, or the Theme sets `musicRepeatOne` |
 | **Music keeps playing after removing the Theme** | Report it. MTF stops Music when the Theme is removed in the Mods screen |
 | **Image missing, or a 1x1 placeholder** | Check the path and extension exactly. Avoid generic names such as `blank.png` (the game may supply its own placeholder) |
-| **The Theme is ignored** | Another Theme registered first. Only one Theme runs; the Menu Theme Settings window lists the ignored ones as inactive |
+| **Another Theme is running** | Only one Theme runs at a time. The Theme dropdown in the Menu Theme Settings window picks it. The first Theme to register runs until the Player picks one |
 | **Frame hitch when something first appears** | Preload it with `getTexture(path)` at file load |
-| **Video shows a still Image** | The game is older than 42.22, Video Effects is off, the file is missing or invalid, or `srcW`/`srcH` is wrong. See [Video](video.md) |
+| **Video shows a still Image** | The game version is lower than 42.22, Video Effects is off, the file is missing or invalid, or `srcW`/`srcH` is wrong. See [Video](video.md) |
 | **A style value does nothing** | It was reported and ignored, with an `[MTF][WARNING]` line in the console naming the field |
 | **Buttons jump or grow after appearing** | `reveal.waitForLayout` was turned off |
 | **Something repeats an error every frame** | A callback has a `nil` it did not guard. MTF does not catch errors in Theme callbacks |
@@ -62,14 +62,14 @@ Debug Mode is turned on by starting Project Zomboid with the `-debug` launch opt
 2. Right-click the shortcut, choose **Properties** and add ` -debug` to the end of **Target**, after the closing quote.
 3. Start the game from that shortcut whenever Debug Mode is needed.
 
-!!! note "Two Different Debug Switches"
-    The game's Debug Mode (`-debug`) and MTF's `Config.DEBUG` are separate. `-debug` unlocks the game's developer tools such as Reload Lua. `Config.DEBUG` only adds MTF's `[MTF][DEBUG]` lines to the console.
+!!! note "Two Different 'Debug' Switches"
+    The game's Debug Mode (`-debug`) and MTF's `Config.DEVMODE` are separate. `-debug` unlocks the game's developer tools such as Reload Lua. `Config.DEVMODE` only adds MTF's `[MTF][DEV]` lines to the console.
 
 ---
 
 ## Before Uploading
 
-- [ ] `Config.DEBUG` is `false`.
+- [ ] `Config.DEVMODE` is `false`.
 - [ ] `42/mod.info` matches the root `mod.info`.
 - [ ] `require=ObnoxMenuThemeFrameworkB42` is set in both.
 - [ ] Every Sound Script is free of comments.

@@ -27,11 +27,13 @@ It requires [Menu Theme Framework (MTF)](../documentation/menu-theme-framework/i
 
 ## Features
 
-- **Menu Music:** Choose from 11 handpicked Tracks from GTA III, Vice City, San Andreas, Liberty City Stories, Chinatown Wars, GTA IV and GTA V. Random mode plays the Tracks in shuffled order. Select one Track to loop it
+- **Menu Music:** Choose from 13 handpicked Tracks from GTA III, Vice City, San Andreas, Liberty City Stories, Chinatown Wars, GTA IV, GTA V and GTA VI. Shuffle plays the Tracks in a random order and is the default. Random - Looped repeats one random Track. Select one Track to loop it
+- **Music Sources:** Play the Zomboid Soundtrack, another Menu Theme's Tracks or the Music Packs of New Music, True Moozic, True Music and Maelstrom's Music on this Theme
+- **Music Widget:** Show an optional Widget on the Main Menu with Previous, Next, Pause and Volume controls
 - **Parallax Slideshow:** View 40+ Background and Character pairs inside cut-out Frames based on the Project Zomboid Map
 - **Slideshow Animation:** Choose Horizontal Slide, Vertical Slide or Fade
-- **Button Layouts:** Select Zomboid, Strip, Carousel, Horizontal Cards or Vertical Cards. All five Layouts support Mouse and Controller input. Use the Scroll Wheel to move through Cards and Carousel options
-- **Menu Font:** Choose Barlow, Inter or the classic Zomboid Menu Font. If a selected Font does not support the current language, the game default Font is used
+- **Button Layouts:** Select Zomboid, Stacked, Strip, Carousel, Horizontal Cards or Vertical Cards. All six Layouts support Mouse and Controller input. Use the Scroll Wheel to move through Cards and Carousel options
+- **Menu Font:** Choose Barlow, Inter, the classic Zomboid Menu Font or any Font provided by another enabled Menu Theme. If a selected Font does not support the current language, the game default Font is used
 - **Menu Button Visibility:** Hide Main Menu options that are not needed. Exit remains visible
 - **GTA Logo:** Replace the default Main Menu Logo with the optional GTA themed Logo
 - **Intro Sequence:** Play a short intro once each time the game launches, or skip it from Menu Theme Settings
@@ -40,7 +42,7 @@ It requires [Menu Theme Framework (MTF)](../documentation/menu-theme-framework/i
 
 ## Mechanics
 
-GTA Menu Theme registers with MTF. The Framework manages the Theme Settings window, Music controls and Main Menu Button Layouts. Only one Menu Theme can be active at a time through MTF.
+GTA Menu Theme registers with MTF. The Framework manages the Theme Settings window, Music controls and Main Menu Button Layouts. Several Menu Themes can be installed. The Player picks the one that runs from the Theme dropdown in Menu Theme Settings.
 
 The Slideshow layers Backgrounds, Character art and map cut-out Frames. The default animation moves each Slide horizontally. Vertical Slide and Fade are also available. The intro sequence plays once per game launch unless Skip Intro Sequence is on.
 
@@ -65,8 +67,9 @@ Open **Menu Theme Settings** from the button at the bottom-left of the Main Menu
 
 | Setting | Default | Range | Description |
 |:---|:---|:---|:---|
+| Theme | GTA Menu Theme | Any enabled Menu Theme | Chooses which Menu Theme runs. Shown when more than one is installed |
+| Button Font | Barlow | Barlow, Inter, Zomboid or a Font from another enabled Menu Theme | Sets the Main Menu Button Font. Unsupported language scripts use the game default Font |
 | Slideshow Animation | Horizontal Slide | Horizontal Slide, Vertical Slide or Fade | Changes how the Slideshow moves between Scenes |
-| Menu Font | Barlow | Barlow, Inter or Zomboid | Sets the Main Menu Button Font. Unsupported language scripts use the game default Font |
 | Skip Intro Sequence | Off | On or Off | Skips the intro sequence at game launch when enabled |
 
 ### Main Menu Display Settings
@@ -75,15 +78,21 @@ Open **Menu Theme Settings** from the button at the bottom-left of the Main Menu
 |:---|:---|:---|:---|
 | Replace Main Menu Logo | On | On or Off | Replaces the vanilla Main Menu Logo with the GTA Logo |
 | Hide Game Version | On | On or Off | Shows or hides the game version line |
-| Button Layout | Horizontal Cards | Zomboid, Strip, Carousel, Horizontal Cards or Vertical Cards | Changes the position and style of the Main Menu Buttons |
+| Logo Size | 100% | 50 to 100% | Changes the size of the Main Menu Logo |
+| Transition Speed | 100% | 50 to 300% | Changes the speed of the Slideshow transitions and fades |
+| Button Layout | Horizontal Cards | Zomboid, Stacked, Strip, Carousel, Horizontal Cards or Vertical Cards | Changes the position and style of the Main Menu Buttons |
 
 ### Audio Settings
 
 | Setting | Default | Range | Description |
 |:---|:---|:---|:---|
-| Music Track | Random | Random or one of 11 Tracks | Random plays the Tracks in shuffled order. Selecting a Track plays it repeatedly |
+| Music Source | Theme music | Theme music, Zomboid Soundtrack, another Menu Theme or a Music Pack | Chooses where the Main Menu Music comes from |
+| Music Track | Shuffle | Shuffle, Random - Looped or one of 13 Tracks | Shuffle plays the Tracks in a random order. Random - Looped repeats one random Track. Selecting a Track plays it repeatedly |
+| Music Widget | Hidden | Hidden, Hover or Always Visible | Shows a small control for the Main Menu Music. Drag it anywhere on screen |
 | Music Volume | 30% | 0 to 100% | Sets the Main Menu Music volume |
 | UI Sound Volume | 50% | 0 to 100% | Sets the Menu interface Sound volume |
+
+Music Volume, UI Sound Volume and the Music Widget are shared by every Menu Theme.
 
 The available Tracks are:
 
@@ -98,6 +107,8 @@ The available Tracks are:
 - SA - C.R.A.S.H Theme
 - CW - Xin Shan's Theme
 - V - No Happy Endings
+- VI - Main Theme
+- VI - Menu Theme
 
 ### Menu Button Visibility
 
@@ -105,11 +116,12 @@ The available Tracks are:
 |:---|:---|:---|:---|
 | Main Menu Buttons | All shown | Show or Hide, except Exit | Hide Latest Save, Singleplayer, Load, Tutorial, Multiplayer, Co-op, Options, Mods, Workshop or Credits |
 
-## Works With
+## Integrations
 
 | Mod | What It Adds |
 |:---|:---|
 | [Menu Theme Framework](../documentation/menu-theme-framework/index.md) | Required Framework for registering and displaying the Theme. MTF supplies the Settings window, Music controls and Button Layouts |
+| New Music, True Moozic, True Music, Maelstrom's Music | Their Music Packs appear in the Music Source setting and play on the Main Menu. Maelstrom's Music needs a game relaunch after its Pack is first enabled |
 
 ## Compatibility
 
@@ -125,7 +137,7 @@ The available Tracks are:
     Yes. It changes only client-side Main Menu Audio and Graphics. It stops at game loading, adds no gameplay data and does not modify vanilla game files
 
 !!! success "Can it run with another Menu Theme?"
-    Only one Theme is active at a time through MTF
+    Yes. Several Themes can be installed. The Theme dropdown in Menu Theme Settings picks the one that runs
 
 !!! success "Can it run with other Mods that modify the Main Menu?"
     No. Other Mods that modify the Main Menu are listed as incompatible
@@ -139,13 +151,13 @@ The available Tracks are:
 ## FAQ / Troubleshooting
 
 !!! question "How Can the Main Menu Music Be Changed?"
-    Open **Menu Theme Settings**, choose the **Audio** tab and select **Random** or one of the 11 Tracks. Random shuffles the playlist. A single Track repeats.
+    Open **Menu Theme Settings**, choose the **Audio** tab and use the Music Source and Music Track options. Shuffle plays the playlist in a random order. Random - Looped and a single Track repeat.
 
 !!! question "How Can the Intro Be Skipped?"
     Open **Menu Theme Settings**, choose the **Display** tab and enable **Skip Intro Sequence**.
 
-!!! question "Why Is Only One Menu Theme Active?"
-    MTF runs one active Menu Theme at a time. The **Display** tab in **Menu Theme Settings** holds the Theme options and Button Layout.
+!!! question "How Can the Menu Theme Be Changed?"
+    MTF runs one Menu Theme at a time. Pick it from the **Theme** dropdown on the **Display** tab in **Menu Theme Settings**, then accept. The game reloads Lua.
 
 !!! question "Does GTA Menu Theme Change Gameplay?"
     No. The Theme changes the Main Menu and its sub-screens. Its Music and Graphics stop when game loading begins.

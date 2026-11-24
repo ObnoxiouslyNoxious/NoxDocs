@@ -33,9 +33,14 @@ settings = {
 | `values` | choice | The list of stored values |
 | `labels` | choice | Optional display names, in the same order as `values` |
 | `min`, `max`, `step` | slider | Range and increment |
+| `percent` | slider | `true` shows the slider as a percentage while the saved value stays between 0 and 1 |
 | `first` | all | `true` shows this Setting at the very top of the Display tab, above MTF's own rows. Without it, the Theme's Settings come after them |
+| `tab` | all | `"audio"` shows this Setting on the Audio tab, after the video sound slider and before UI Sound Volume, instead of the Display tab |
+| `before` | all | `"replaceLogo"` shows this Setting directly above **Replace Main Menu Logo**. A Setting whose `key` starts with `Logo` is placed there without it |
 
-GTA Menu Theme has three Settings, a choice (the Slideshow animation), another choice (the Main Menu font) and a tick box (Skip Intro). Skip Intro is marked `first = true` to sit at the top of the tab.
+Two keys have a fixed place on the Display tab. A Setting with the key `SubTheme` sits directly under the Theme choice. One with the key `Transition` sits under the Button Font. See [The Menu Theme Settings Window](#the-menu-theme-settings-window) for the full order.
+
+GTA Menu Theme has two Settings, a choice (the Slideshow animation, using the `Transition` key) and a tick box (Skip Intro). Skip Intro is marked `first = true` to sit at the top of the tab. Its Button Fonts are not a Setting, as MTF draws the Button Font choice itself ([The Button Font](buttons-and-layouts.md#the-button-font)).
 
 From `GMT_Theme.lua`:
 
@@ -44,10 +49,6 @@ From `GMT_Theme.lua`:
 		{ key = "Transition", type = "choice", default = GMT_Config.MAIN_MENU_TRANSITION_STYLE or "slide",
 			values = { "slide", "slidedown", "fade" }, labels = { "IGUI_GMT_AnimSlide", "IGUI_GMT_AnimSlideDown", "IGUI_GMT_AnimFade" },
 			label = "IGUI_GMT_SlideshowAnimation" },
-		{ key = "MenuFont", type = "choice", default = "barlow",
-			values = { "vanilla", "inter", "barlow" },
-			labels = { "IGUI_GMT_FontVanilla", "IGUI_GMT_FontInter", "IGUI_GMT_FontBarlow" },
-			label = "IGUI_GMT_MenuFont" },
 		{ key = "SkipIntro", type = "bool", default = 0, first = true, label = "IGUI_GMT_SkipIntro" },
 	},
 ```
@@ -65,10 +66,12 @@ local seconds = ctx.settings.getNumber("Speed")    -- 10..60
 
 Settings are saved per Theme in `Zomboid/Lua/MenuThemeFramework/<settingsFolder>/MTF_Settings.txt` (the folder defaults to the Theme's `id`) under `<id>.<key>`. Reading is cheap. There is no need to cache a value.
 
-Outside a callback (where there is no `ctx`), read through the store directly with the full key, as the GMT font function does:
+Music Volume, Video Sound Volume, UI Sound Volume and the Music Widget's Settings are not per Theme. Every Theme shares them, saved in `Zomboid/Lua/MenuThemeFramework/MTF_Shared.txt`.
+
+Outside a callback (where there is no `ctx`), read through the store directly with the full key:
 
 ```lua
-local choice = MTF_Settings.get("GMT.MenuFont")
+local choice = MTF_Settings.get("EMT.Style")
 ```
 
 ---
@@ -80,17 +83,27 @@ The Settings Button at the bottom left of the Main Menu opens the window. It has
 | Tab | Contents |
 |:---|:---|
 | **DISPLAY** | The Theme's Settings and MTF's own display rows (below) |
-| **AUDIO** | Music Volume, Music Track (Random or one forced Track), UI Sound Volume and, when the Theme has a Video clip with a Sound, Video Sound Volume |
+| **AUDIO** | Music Source, Music Album (when the Source has Albums), Music Track (Shuffle, Random - Looped or one forced Track), Music Widget, Music Volume, Video Sound Volume (when the Theme has a Video clip with a Sound), the Theme's own Audio Settings and UI Sound Volume. Music Volume is left out while the Zomboid Soundtrack's **Menu Music** plays |
 | **UI** | Show/Hide Menu Buttons, letting the Player hide any title-menu Button except Exit in every Layout |
 | **CREDITS** | The Theme's `credits`, MTF's own entry, then the Theme's `creditsFooter` |
 
 The DISPLAY tab lists, in this order:
 
-1. The Theme's Settings marked `first = true`
-2. **Slideshow Animation**, only for Themes using the built-in `backgrounds` Slideshow (not with `render.background`)
-3. **Replace Main Menu Logo**, only if the Mod ships `<assetPrefix>_Menu_Logo.png`
-4. **Hide Game Version**, always shown
-5. The Theme's other Settings, with **Button Layout** last when the Theme offers two or more Layouts
+1. **Theme**, when more than one Theme is installed
+2. The Theme's Setting with the key `SubTheme`, if it has one
+3. **Button Layout**, when the Theme offers two or more Layouts
+4. **Button Font**
+5. **Slideshow Animation**: the Theme's Setting with the key `Transition`, or MTF's own row for a Theme using the built-in `backgrounds` Slideshow
+6. The Theme's Settings marked `first = true`
+7. **Background Images**, only for the built-in Slideshow
+8. The Theme's Settings that sit above the Logo row (a `key` starting with `Logo`, or `before = "replaceLogo"`)
+9. **Replace Main Menu Logo**, only if the Mod ships `<assetPrefix>_Menu_Logo.png`
+10. **Hide Game Version**, always shown
+11. **Logo Size**
+12. **Transition Speed**, unless the Theme sets `transitionSpeed = false`
+13. The Theme's other Settings
+
+Changing the Theme or the Music Source waits for **Accept**. A hint beside the button says so.
 
 ---
 

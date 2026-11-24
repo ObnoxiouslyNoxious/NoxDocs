@@ -32,6 +32,8 @@ backgrounds = MenuThemeFramework.discoverImages("media/ui/backgrounds/bg_%d.png"
 
 A list with one path shows that Image still, with no cycling or transition. This is the way to switch the built-in Slideshow off. A Theme that draws its own Images in `render.background` (such as the Menu Theme Template) decides this itself. The Template draws a single entry in `BG_IMAGES` still.
 
+A Theme that uses this built-in Slideshow also gets a **Background Images** choice in Menu Theme Settings: **Slideshow**, **One Random Image** or **First Image Only**.
+
 Timing and transition come from `Config` and the Player's Slideshow Animation Setting in Menu Theme Settings:
 
 | Key | Default |
@@ -39,6 +41,8 @@ Timing and transition come from `Config` and the Player's Slideshow Animation Se
 | `Config.TRANSITION_STYLE` | `"slide"` (Horizontal Slide), `"slidedown"` (Vertical Slide) or `"fade"` |
 | `Config.TRANSITION_DURATION_MS` | `350` (each half of a transition) |
 | `Config.BACKGROUND_DURATION_MS` | `15000` (how long each Image is shown) |
+
+The Player's **Transition Speed** slider changes MTF's transition durations. A Theme with nothing to transition between, such as one looping Video, sets `transitionSpeed = false` to hide the slider and keep the durations as authored.
 
 ---
 
@@ -243,6 +247,7 @@ MTF always hides vanilla's own Logo and draws one itself, fading in over `Config
 - Ship `media/ui/logos/<assetPrefix>_Menu_Logo.png` to use the Theme's own Logo (`assetPrefix` defaults to the Theme's `id`; set `assetPrefix = "EMT"` for `EMT_Menu_Logo.png`). The Player can turn it off with **Replace Main Menu Logo** in the Menu Theme Settings window, which shows MTF's bundled vanilla-style Project Zomboid Logo instead.
 - With no Logo file, MTF shows that vanilla-style Logo. Pick which one with `vanillaLogo = "plain"` (default) or `"stroke"` (the black-outlined variant, as GMT uses).
 - Size: `Config.LOGO_DISPLAY_HEIGHT` pixels at `LAYOUT_REFERENCE_WIDTH` of design-area width, scaling with the window. If it is `nil`, the Logo texture's own height is used.
+- Logo Size: the Player changes it with the **Logo Size** slider in Menu Theme Settings, from `logo.minScale` to `logo.maxScale` as a percentage of the Logo's own size (defaults 50 and 150). GTA Menu Theme sets `maxScale = 100`.
 - Slide, placement and Logo variants are style, covered in [Logo and Reveal](cards-and-styling.md#logo-and-reveal).
 
 ---
@@ -278,6 +283,46 @@ From `GMT_Theme.lua`:
 
 
 GTA Menu Theme ships a pair per Button (`bg_<name>.png`, with a `_g` greyscale twin for the resting state) in `backgrounds/cards/`, plus cut-out characters in `characters/cards/`. It falls back to a random Slideshow Image when a pair is missing.
+
+### Pre-loading Cards (`cardWarm`)
+
+MTF pre-loads the textures of every Card, shown or not, one per frame. Scrolling to a Card that was off screen, or hovering a Card for the first time, then never shows the base game's red-and-white placeholder while a file decodes. A Theme that draws extra textures on a Card, such as a character, names them with `cardWarm`, a function from the Button id to a list of textures (or `nil`):
+
+From `GMT_Theme.lua`:
+
+```lua
+	cardWarm = function(buttonId)
+		return GMT_Cards and GMT_Cards.warm and GMT_Cards.warm(buttonId) or nil
+	end,
+```
+
+---
+
+## Load Cover
+
+The base game draws a red-and-white placeholder for a texture that is still decoding. That can show after the Player enables the Mod or picks the Theme, because Lua reloads and the Main Menu opens before the files are ready. `loadCover` covers the whole Main Menu in black until the Theme's art has decoded, then fades the cover out.
+
+| Field | Usage |
+|:---|:---|
+| `ready` | A `function(ctx)` returning `true` once the art is ready |
+| `fadeMs` | How long the cover takes to fade out. Default `500` |
+| `maxHoldMs` | The longest the cover is held. It ends the wait even if `ready` never returns `true`. Default `10000` |
+
+The cover is drawn after every other element and hides the Buttons, Cards and Logo too. MTF also waits for its own Logo. It runs once for each Main Menu and is skipped when `ready` is already `true` on the first frame.
+
+`MenuThemeFramework.texturesReady(list)` is a ready-made check. Each item in `list` is a texture path or a texture. The function returns `true` once every one has decoded.
+
+From `MTT_Theme.lua`:
+
+```lua
+	loadCover = {
+		ready = function(ctx)
+			return MenuThemeFramework.texturesReady(MTT_Config.BG_IMAGES)
+		end,
+		fadeMs = 500,
+		maxHoldMs = 10000,
+	},
+```
 
 ---
 

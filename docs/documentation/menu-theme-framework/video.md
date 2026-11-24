@@ -25,7 +25,7 @@ Name the file after the Theme (for example `emt_intro.bik`). The game searches e
 ## Render Draw: `ctx.video.draw`
 
 ```lua
-local playing = ctx.video.draw(filename, srcW, srcH, alpha, offsetX, offsetY, fit, anchor, freeze, still)
+local playing = ctx.video.draw(filename, srcW, srcH, alpha, offsetX, offsetY, fit, anchor, freeze, still, stillZoom)
 ```
 
 | Argument | Usage |
@@ -38,6 +38,7 @@ local playing = ctx.video.draw(filename, srcW, srcH, alpha, offsetX, offsetY, fi
 | `anchor` | With `"cropped"`: `"center"` (default), `"top"` or `"bottom"` |
 | `freeze` | `true` draws the current frame without advancing it. `ctx.video.play` uses this once the Main Menu is leaving for a game |
 | `still` | The path of the fallback Graphic to draw when the Video cannot play, for example `"media/ui/emt_still.png"`. Without it, MTF uses `media/videos/<filename>.png`. A `ctx.video.play` clip sets the same thing with its own `still` field |
+| `stillZoom` | Optional `{ max = 1.08, periodMs = 30000 }`. While the fallback Graphic is shown inside a `fit` rect, it slowly zooms in to `max` and back out once every `periodMs`. The Video has its own motion. Only the still moves. `periodMs` is never less than `1000` and `max` never less than `1` |
 
 `ctx.video.draw` cover-scales the Video over the whole screen (unless `fit` is set) and advances it one frame per call. Call it once per frame from `render.background` or `render.foreground`. It returns `true` only while the Video itself is playing and `false` while the fallback Image is shown.
 
@@ -114,6 +115,7 @@ MenuThemeFramework.registerTheme({
 | `sound` | The Sound (from the Theme's Sound Script) that is this Video's Audio. Optional |
 | `lengthMs` | How long the clip runs, in ms, before MTF ends it and starts the next clip (or this same clip again). **Needed on every clip in an `order` or `shuffle` list**, as a clip without it never ends and the list stays on it. At that moment MTF restarts the Video and its Sound together, unless `restartVideo` / `restartSound` are `false`. **Without it, the Video and Sound loop by themselves**, which can drift |
 | `still` | The fallback Graphic, shown when the Video cannot play. Default: `media/videos/<video>.png` |
+| `stillZoom` | The slow zoom of the fallback Graphic, as for `ctx.video.draw`. It can also be passed in the `opts` table given to `ctx.video.play`. RDR Menu Theme uses `{ max = 1.08, periodMs = 30000 }` |
 | `width`, `height` | The Video's true pixel size (default 1920 x 1080). MTF scales the clip, keeping its shape, until it fills the window. Anything that overflows is cropped |
 | `soundVolume` | 0 to 100: this clip's own Sound level, as a percentage of the Video Sound Volume slider the Player sets (default 100) |
 | `ambient` | A second Sound layered over the first, using any Sound Script name, one the Theme ships or a vanilla one (for example `"ambientOutsideDayWoods"`) |

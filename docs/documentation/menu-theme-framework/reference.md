@@ -12,7 +12,7 @@ Every `registerTheme` field, the `ctx` object, the Hooks, the helper functions, 
 MenuThemeFramework.registerTheme({ ... })
 ```
 
-Returns `true` on success, `false` if the table is invalid or another Theme already owns MTF. Registering again with the **same** `id` (a Lua reload) replaces the Theme (see [Reloading While Working](troubleshooting.md#reloading-while-working)).
+Returns `true` once the Theme is registered and `false` if the table is invalid. Every installed Theme registers. The Player's Theme choice decides which one runs. The first to register runs until the Player picks one. Registering again with the **same** `id` (a Lua reload) replaces the Theme (see [Reloading While Working](troubleshooting.md#reloading-while-working)).
 
 | Field | Type | Required | Covered in |
 |:---|:---|:---|:---|
@@ -25,11 +25,17 @@ Returns `true` on success, `false` if the table is invalid or another Theme alre
 | `video` | `{ mode, clips, fadeMs }` | no | [Video](video.md) |
 | `vanillaLogo` | `"plain"` or `"stroke"` | no | [Graphics](images.md#logos) |
 | `cardPhoto` | `function(buttonId)` | no | [Graphics](images.md#card-graphics) |
+| `cardWarm` | `function(buttonId)` | no | [Graphics](images.md#card-graphics) |
+| `loadCover` | `{ ready, fadeMs, maxHoldMs }` | no | [Graphics](images.md#load-cover) |
+| `transitionSpeed` | `false` | no | [Settings and Translations](settings-and-translations.md#player-settings) |
 | `credits`, `creditsFooter` | list | no | [Settings and Translations](settings-and-translations.md#credits) |
 | `backgrounds` | list of paths | no | [Graphics](images.md) |
 | `music` | list | no | [Audio](audio.md#music) |
 | `musicKindSetting` | string (a Setting `key`) | no | [Audio](audio.md#track-kinds-and-repeat-one) |
 | `musicRepeatOne` | boolean | no | [Audio](audio.md#track-kinds-and-repeat-one) |
+| `musicAlbums` | list of strings | no | [Audio](audio.md#albums-musicalbums) |
+| `musicSilentKinds` | list of strings | no | [Audio](audio.md#silent-kinds-musicsilentkinds) |
+| `musicWidget` | `false` or `{ place }` | no | [Audio](audio.md#music-widget) |
 | `render` | `{ background, foreground }` | no | [Graphics](images.md#drawing-render) |
 | `hooks` | table of callbacks | no | below |
 | `settings` | list | no | [Settings and Translations](settings-and-translations.md#player-settings) |
@@ -57,10 +63,16 @@ MenuThemeFramework.registerTheme({
     },
     vanillaLogo = "plain",                   -- or "stroke", used when no Logo file is shipped
     cardPhoto = function(buttonId) return nil end,
+    cardWarm = function(buttonId) return nil end,   -- extra textures to pre-load with a Card
+    loadCover = { ready = function(ctx) return true end, fadeMs = 500, maxHoldMs = 10000 },
+    transitionSpeed = true,                  -- false hides the Transition Speed slider
 
-    music = { { "EMT_MenuTrack_1", "Dusty Road", 162000, "song" } },
+    music = { { "EMT_MenuTrack_1", "EMT1 - Dusty Road", 162000, "song", 1 } },
     musicKindSetting = "MusicType",
+    musicSilentKinds = { "none" },
+    musicAlbums = { "EMT1", "EMT2" },
     musicRepeatOne = false,
+    musicWidget = nil,                       -- false removes it, or { place = function(ctx, w, h) end }
     video = { mode = "random", fadeMs = 0, clips = { } },
 
     settings = { },                          -- see Settings and Translations
@@ -74,8 +86,9 @@ MenuThemeFramework.registerTheme({
         holdUntilReady = false,
         holdMusic = false,
         disableVideoEffects = true,
-        buttonFont = nil,
-        buttonFontCheck = nil,
+        fonts = { { id = "inter", name = "IGUI_EMT_FontInter", fnt = "media/fonts/EMT/EMT_Inter.fnt" } },
+        defaultFont = "inter",
+        fontSetting = nil,                   -- an older Setting whose saved font is still honoured
         listHighlight = nil,                 -- "caption" or "white"
         stripHighlight = nil,                -- "caption"
         listHighlightTint = nil,             -- { r, g, b }
@@ -116,8 +129,11 @@ The Menu Theme Settings window title, shown upper case. Plain text or a translat
 | `holdUntilReady` | Hide the vanilla Buttons and the Theme's Logo until the Theme releases them ([Buttons and Layouts](buttons-and-layouts.md#holding-the-menu-for-an-intro)) |
 | `holdMusic` | Do not start the first Track until `ctx.music.start()` ([Audio](audio.md#setting-a-music-delay-holdmusic)) |
 | `disableVideoEffects` | `false` keeps the vanilla Main Menu Video and its layers visible. By default MTF stops the vanilla Main Menu Video for every Theme ([Video](video.md#zomboids-menu-video)) |
-| `buttonFont` | A font name, or `function(ctx)` returning the font and optionally its atlas ([Buttons and Layouts](buttons-and-layouts.md#the-button-font)) |
-| `buttonFontCheck` | The font's atlas. The font is only applied if it loads |
+| `fonts` | The Theme's Button Fonts: a list of `{ id, name, fnt }` ([Buttons and Layouts](buttons-and-layouts.md#the-button-font)) |
+| `defaultFont` | The `id` of the font used until the Player chooses. Default: the first font |
+| `fontSetting` | The `key` of an older Setting whose saved font `id` (or `"vanilla"`) is still honoured |
+| `buttonFont` | The older method: a font slot name (`"MainMenu1"` or `"MainMenu2"`), or `function(ctx)` returning it and optionally its atlas |
+| `buttonFontCheck` | The older method: the font's atlas. The font is only applied if it loads |
 | `listHighlight` | `"caption"` or `"white"`: the vanilla list's hover highlight ([Buttons and Layouts](buttons-and-layouts.md#highlights)) |
 | `stripHighlight` | `"caption"`: the Strip's and the Carousel's hover highlight |
 | `listHighlightTint` | `{ r, g, b }` tint of the caption art used as a highlight |
@@ -152,14 +168,14 @@ One table, reused all session and refreshed before every callback. Treat it as r
 | `ctx.drawCover(tex, alpha, offsetX, offsetY, r, g, b)` | Cover-scales a texture over the screen |
 | `ctx.coverFrame(focusY, screenFocus, refW, refH)` | Cover-scales a 1920x1080 canvas with row `focusY` at `screenFocus` of the screen height; returns `x, y, scale` ([Video](video.md#video-with-overlay)) |
 | `ctx.draw.withBlend(mode, fn)` | Runs `fn` with a GL blend mode, then restores normal blending |
-| `ctx.video.draw(filename, srcW, srcH, alpha, offsetX, offsetY, fit, anchor, freeze, still)` | Plays a Bink Video cover-scaled or, with `fit = "cropped"`, scaled to the screen width. `fit` may also be a `{ x, y, w, h }` rect ([Video](video.md#render-draw-ctxvideodraw)) |
+| `ctx.video.draw(filename, srcW, srcH, alpha, offsetX, offsetY, fit, anchor, freeze, still, stillZoom)` | Plays a Bink Video cover-scaled or, with `fit = "cropped"`, scaled to the screen width. `fit` may also be a `{ x, y, w, h }` rect ([Video](video.md#render-draw-ctxvideodraw)) |
 | `ctx.video.play(opts)` | Plays the Theme's paired Video and Sound clips as a random, ordered or shuffled playlist. `opts` defaults to the Theme's `video` table ([Video](video.md#paired-video-audio-ctxvideoplay)) |
 | `ctx.video.stop()` | Stops the playlist and its Sound and closes the Video |
 | `ctx.settings.get / getNumber / getBoolean(key)` | Read a Setting |
 | `ctx.isRootTitleMenu()` | True on the Title Menu |
 | `ctx.music.start / skip / currentTrack` | Music control ([Audio](audio.md#setting-a-music-delay-holdmusic)) |
 | `ctx.boot.isFirstMenuThisLaunch / markShown` | The once-per-launch marker |
-| `ctx.dprint(fmt, ...)` | Debug print, only when `Config.DEBUG` is true |
+| `ctx.dprint(fmt, ...)` | Debug print, only when `Config.DEVMODE` is true |
 
 ### `ctx.menu`
 
@@ -176,6 +192,7 @@ One table, reused all session and refreshed before every callback. Treat it as r
 | `freeRect()` | The screen area the Buttons leave free |
 | `setArtBottom(y)` | Report where the Theme's art ends (centres the Strip) |
 | `setVersionLineHidden(hidden)` | Hide the vanilla "Version 42.x" line on the title screen |
+| `listCrowded()` | `true` when the vanilla list is too tall to sit under the Logo ([Buttons and Layouts](buttons-and-layouts.md#other-menu-helpers)) |
 
 ---
 
@@ -197,12 +214,12 @@ Most paths are the Theme's to choose, as anything given to MTF as a path (`backg
 | Card greyscale twin | Beside the Graphic | The Graphic's name with `_g` before the extension | Only with `cards.look.greyTwin` |
 | Card caption bar | `media/ui/cards/captions/` | `<Prefix>_Caption.png`, or `<Prefix>_Caption_Left.png`, `_Middle.png` and `_Right.png` | One Graphic, or all three at the same height |
 | Video fallback still | `media/videos/` | `<video file>.png`, for example `emt_loop.bik.png` | Unless the clip sets `still` |
-| Button fonts | `media/fonts/EN/` | `mainfont.fnt` and `mainfont2.fnt` with their atlases | See below |
+| Button fonts (older method) | `media/fonts/EN/` | `mainfont.fnt` and `mainfont2.fnt` with their atlases | Only for `menu.buttonFont`. Fonts listed in `menu.fonts` take any path. See below |
 | Translations | `common/media/lua/shared/Translate/<LANG>/` | `IG_UI.json` | The folder and file name are the game's |
 
 The convention art above must be `.png` and keep its extension. If a file is not in its folder, MTF also tries `media/ui/cards/` (for Card Graphics and caption bars) and then `media/ui/` itself. A Theme may keep everything flat.
 
-**Fonts cannot be prefixed.** The game only lets a Mod replace font files it already has. The fixed names are `mainfont.fnt` (the `MainMenu1` slot) and `mainfont2.fnt` (`MainMenu2`), each with its atlas (`mainfont_0.png`, `mainfont2_0.png`). They come in five size tiers, one per Font Size option, in `media/fonts/EN/` (smallest) and `media/fonts/EN/1x` to `4x`. A path is shared by every Mod that ships it. If two Mods ship `mainfont.fnt`, the one that loads last wins, whichever Theme is active.
+**Fonts shipped for `menu.buttonFont` cannot be prefixed.** The game only lets a Mod replace font files it already has. Fonts listed in `menu.fonts` have no such limit. The fixed names are `mainfont.fnt` (the `MainMenu1` slot) and `mainfont2.fnt` (`MainMenu2`), each with its atlas (`mainfont_0.png`, `mainfont2_0.png`). They come in five size tiers, one per Font Size option, in `media/fonts/EN/` (smallest) and `media/fonts/EN/1x` to `4x`. A path is shared by every Mod that ships it. If two Mods ship `mainfont.fnt`, the one that loads last wins, whichever Theme is active.
 
 ---
 
@@ -218,6 +235,8 @@ The convention art above must be `.png` and keep its extension. If a file is not
 | `MenuThemeFramework.cardDrift(card, coverW, coverH, factor)` | Drift offset for a Card layer |
 | `MenuThemeFramework.fitText(text, font, maxW, maxH)` | Fits a label into a box using a smaller font, two lines, then an ellipsis |
 | `MenuThemeFramework.playClickSound()` / `playHoverSound()` / `playLaunchSound()` | MTF's replacement UI Sounds |
+| `MenuThemeFramework.texturesReady(list)` | `true` once every texture in `list` has decoded. Each item is a path or a texture. For `loadCover.ready` ([Graphics](images.md#load-cover)) |
+| `MenuThemeFramework.optionsButtonRect()` | `{ x, y, w, h }` of the Menu Theme Settings button on screen now, or `nil` ([Buttons and Layouts](buttons-and-layouts.md#the-stacked-layout)) |
 
 ---
 
@@ -250,6 +269,6 @@ Pass the Theme's own values as `config = { ... }` in `registerTheme`. MTF applie
 
 `MUSIC_VOLUME`, `VIDEO_VOLUME`, `UI_SOUND_VOLUME` and `TRANSITION_STYLE` are only starting defaults. Once a Player changes them in the Menu Theme Settings window, the Player's values apply.
 
-`DEBUG` (default `false`) is not read from `config`. Set `MenuThemeFramework.Config.DEBUG = true` directly while developing. Ship it as `false` (see [Troubleshooting](troubleshooting.md#debugging)).
+`DEVMODE` (default `false`) is not read from `config`. Set `MenuThemeFramework.Config.DEVMODE = true` directly while developing. Ship it as `false` (see [Troubleshooting](troubleshooting.md#debugging)).
 
 ---

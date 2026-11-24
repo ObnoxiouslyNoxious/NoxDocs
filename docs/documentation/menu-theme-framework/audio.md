@@ -72,14 +72,15 @@ music = {
 },
 ```
 
-The table form is `{ soundName, displayName, lengthMs, kind }`. A plain Sound name is shown as itself and has no length, making that Track loop forever.
+The table form is `{ soundName, displayName, lengthMs, kind, gain }`. A plain Sound name is shown as itself and has no length, making that Track loop forever.
 
 | Field | Usage |
 |:---|:---|
 | `soundName` | The Sound defined in the Theme's Sound Script |
 | `displayName` | Shown in the Audio tab. Plain text or a translation key. Defaults to the Sound name |
-| `lengthMs` | The Track length in milliseconds. In Random mode MTF plays every Track once in a shuffled order (never the same one twice in a row) and moves on when the Track has played this long. **Without it, that Track loops forever** |
+| `lengthMs` | The Track length in milliseconds. In Shuffle mode MTF plays every Track once in a shuffled order (never the same one twice in a row) and moves on when the Track has played this long. **Without it, that Track loops forever** |
 | `kind` | Optional. A free word such as `"ambient"` or `"song"`, used by `musicKindSetting` (below) |
+| `gain` | Optional. A volume multiplier for a Track recorded quieter than the rest. `1` plays it as recorded and a value above `1` amplifies it. |
 
 GTA Menu Theme builds its Track list from a central Config table, keeping all Track names and lengths in one place:
 
@@ -99,7 +100,7 @@ end
 From `GMT_Config.lua` (the comments between the tables are left out):
 
 ```lua
-GMT_Config.MAIN_MENU_MUSIC_AVAILABLE_TRACKS = 11 -- how many GMT_Song_*.ogg files actually exist
+GMT_Config.MAIN_MENU_MUSIC_AVAILABLE_TRACKS = 13 -- how many GMT_Song_*.ogg files actually exist
 GMT_Config.MAIN_MENU_MUSIC_TRACK_SOUNDS = {
     [1] = "GMT_Song_IV_LoadingTheme",
     [2] = "GMT_Song_IV_PauseTheme",
@@ -112,6 +113,8 @@ GMT_Config.MAIN_MENU_MUSIC_TRACK_SOUNDS = {
     [9] = "GMT_Song_SA_CrashTheme",
     [10] = "GMT_Song_CW_XinShansTheme",
     [11] = "GMT_Song_V_NoHappyEndings",
+    [12] = "GMT_Song_VI_MainTheme",
+    [13] = "GMT_Song_VI_MenuTheme",
 }
 GMT_Config.MAIN_MENU_MUSIC_TRACK_NAMES = {
     [1] = "IV - Loading Theme",
@@ -125,38 +128,32 @@ GMT_Config.MAIN_MENU_MUSIC_TRACK_NAMES = {
     [9] = "SA - C.R.A.S.H Theme",
     [10] = "CW - Xin Shan's Theme",
     [11] = "V - No Happy Endings",
+    [12] = "VI - Main Theme",
+    [13] = "VI - Menu Theme",
 }
 GMT_Config.MAIN_MENU_MUSIC_TRACK_LENGTHS_MS = {
     [1] = 336271, [2] = 544311, [3] = 481268, [4] = 316309, [5] = 416624,
     [6] = 331000, [7] = 245914, [8] = 316334, [9] = 240654, [10] = 239294,
-    [11] = 319878,
+    [11] = 319878, [12] = 321224,
+    [13] = 345977,
 }
 ```
 
 
-RDR Menu Theme writes its 16 Tracks out directly in the same table form, each with the kind `"ambient"`. It also sets `musicRepeatOne` (see [Track Kinds and Repeat One](#track-kinds-and-repeat-one)):
+RDR Menu Theme writes its 28 Tracks out directly in the same table form, each with the kind `"ambient"`. The RDR1 Tracks also carry a `gain`. Their names start with `RDR1 - ` or `RDR2 - `, which `musicAlbums` turns into two Albums. The Theme also sets `musicRepeatOne` (see [Track Kinds and Repeat One](#track-kinds-and-repeat-one)). Most of the list is left out below:
 
 From `RMT_Theme.lua`:
 
 ```lua
 	musicRepeatOne = true,
+	musicAlbums = { "RDR1", "RDR2" },
 	music = {
-		{ "RMT_Ambient_Brandywine", "Brandywine", 240064, "ambient" },
-		{ "RMT_Ambient_CalumetRavine", "Calumet Ravine", 170731, "ambient" },
-		{ "RMT_Ambient_ChollaSprings", "Cholla Springs", 256064, "ambient" },
-		{ "RMT_Ambient_Colter", "Colter", 276987, "ambient" },
-		{ "RMT_Ambient_GreatPlains", "Great Plains", 241954, "ambient" },
-		{ "RMT_Ambient_Grizzlies", "Grizzlies", 275968, "ambient" },
-		{ "RMT_Ambient_Guarma", "Guarma", 229850, "ambient" },
-		{ "RMT_Ambient_Heartlands", "Heartlands", 177295, "ambient" },
-		{ "RMT_Ambient_LarnedSod", "Larned Sod", 177295, "ambient" },
-		{ "RMT_Ambient_Lemoyne", "Lemoyne", 246921, "ambient" },
-		{ "RMT_Ambient_Mexico", "Mexico", 284544, "ambient" },
-		{ "RMT_Ambient_RattlesnakeHollow", "Rattlesnake Hollow", 228987, "ambient" },
-		{ "RMT_Ambient_Roanoke", "Roanoke", 199744, "ambient" },
-		{ "RMT_Ambient_ScarlettMeadows", "Scarlett Meadows", 182064, "ambient" },
-		{ "RMT_Ambient_TallTrees", "Tall Trees", 234731, "ambient" },
-		{ "RMT_Ambient_Wapiti", "Wapiti", 242249, "ambient" },
+		{ "RMT_Ambient_RDR1_Armadillo", "RDR1 - Armadillo", 321062, "ambient", 4.27 },
+		{ "RMT_Ambient_RDR1_ChollaSprings", "RDR1 - Cholla Springs", 353105, "ambient", 5.13 },
+		{ "RMT_Ambient_RDR1_ExodusInAmerica", "RDR1 - Exodus in America", 311077, "ambient", 6.1 },
+		{ "RMT_Ambient_Brandywine", "RDR2 - Brandywine", 240064, "ambient" },
+		{ "RMT_Ambient_CalumetRavine", "RDR2 - Calumet Ravine", 170731, "ambient" },
+		{ "RMT_Ambient_ChollaSprings", "RDR2 - Oddfellow's Rest", 256064, "ambient" },
 	},
 ```
 
@@ -167,19 +164,82 @@ Two optional `registerTheme` fields change how the playlist runs:
 | Field | Usage |
 |:---|:---|
 | `musicKindSetting` | The `key` of one of the Theme's own `choice` Settings. When the Player's choice equals a Track's `kind`, Random mode plays only Tracks of that kind. Any other value (such as `"both"`) plays them all. Changing the Setting starts a fresh shuffle |
-| `musicRepeatOne` | `true` stops the playlist advancing. One Track is picked each time the Main Menu is entered (at launch, or back from a game) and repeats until the Main Menu is left |
+| `musicRepeatOne` | `true` makes **Random - Looped** this Theme's default Music Track. One Track is picked each time the Main Menu is entered (at launch, or back from a game) and repeats until the Main Menu is left. Without it, the default is **Shuffle**. The Player can pick either in the Audio tab. This field only chooses which one a new Player starts on |
 
 Menu Theme Template's `MTT_Theme.lua` shows `musicKindSetting` in use.
+
+### Albums (`musicAlbums`)
+
+`musicAlbums` splits the `music` list into Albums by name prefix. A Track whose `displayName` starts with `"<prefix> - "` belongs to that Album. MTF then adds a **Music Album** row to the Audio tab, listing **All** and each prefix. **All** keeps the full names. Choosing one Album shows only its Tracks and drops the prefix from their names.
+
+```lua
+musicAlbums = { "EMT1", "EMT2" },
+music = {
+	{ "EMT_MenuTrack_1", "EMT1 - Example Music", 162000 },
+	{ "EMT_MenuTrack_2", "EMT2 - Another Example", 201000 },
+},
+```
+
+### Silent Kinds (`musicSilentKinds`)
+
+`musicSilentKinds` lists the `kind` values that play no Track at all, for a Theme whose graphics or Video bring their own Sound. It works with `musicKindSetting`. When the Player's choice equals a listed value, no Track starts and the Audio tab leaves out the Music Track row.
+
+```lua
+musicKindSetting = "MusicType",
+musicSilentKinds = { "none" },
+```
+
+---
+
+## Music Sources
+
+Every Theme gets a **Music Source** row in the Audio tab, where the Player decides where the Menu Music comes from. A Theme Author registers nothing for this.
+
+| Source | Plays |
+|:---|:---|
+| **Theme music** | The Tracks in the active Theme's `music` list |
+| **Zomboid Soundtrack** | 26 Tracks of the base game's own music, called directly from the game's files. The Music Track row also offers **Menu Music**, which plays the base game's own menu Track at the Player's Music volume |
+| **Another Theme** | The Tracks of any other enabled Theme, for example GTA Menu Theme's Tracks on RDR Menu Theme |
+| **Add-on packs** | The Music of New Music, True Moozic, True Music or Maelstrom's Music, once the pack and the Frameworks it requires are enabled |
+
+The **Music Track** row lists **Shuffle**, which plays every Track in the Source once in a shuffled order, then **Random - Looped**, which picks one Track for each visit to the Main Menu and repeats it, then each Track on its own. A Track picked on its own loops. Packs with several stations or Albums add a **Music Album** row.
+
+A change to the Music Source waits for **Accept** in Menu Theme Settings. A hint beside the button says so.
+
+!!! note "Maelstrom's Music"
+    Maelstrom's Music registers its stations once, when the game launches. After a pack is first enabled, the game needs one full relaunch before the pack appears in the Music Source row. The other add-on packs appear straight away.
+
+---
+
+## Music Widget
+
+Every Theme gets the Music Widget, a small control on the Main Menu with Previous, Next and Pause buttons, a volume control (0, 25, 50, 75 or 100%), the Track time and a scrolling Track name with its Source. The **Music Widget** row in the Audio tab of Menu Theme Settings sets it to **Hidden** (the default), **Hover** (shown while the cursor is near it) or **Always Visible**. The Player expands it by left-clicking the CD icon and drags it anywhere on screen. A right-click resets it to the top-right corner. Its settings are shared by every Theme.
+
+Two optional `registerTheme` fields change this:
+
+| Field | Usage |
+|:---|:---|
+| `musicWidget = false` | Removes the Widget for this Theme |
+| `musicWidget = { place = ... }` | `place` is a `function(ctx, w, h)` returning the `x, y` where the Widget's square button starts, with `w` and `h` as that button's size. The Widget grows rightwards from it on the left half of the screen and leftwards on the right half. The Player can still drag it |
+
+```lua
+musicWidget = {
+	place = function(ctx, w, h)
+		return ctx.width - w - 24, 24
+	end,
+},
+```
 
 ---
 
 ## MTF Audio Behaviour
 
 - Music starts when the Main Menu first appears, fading in over `MUSIC_FADE_IN_MS`, at the Player's Music volume set in Menu Theme Settings.
-- The Player can pick **Random** or force one Track in the Audio tab. A forced Track loops.
+- The Player can pick **Shuffle**, **Random - Looped** or one forced Track in the Audio tab. A forced Track loops.
 - Music stops immediately when the Player starts or loads a game, joins or hosts a server, or accepts the Mods screen.
 - Accepting changes in the Mods screen reloads Lua. MTF keeps the same Track playing through the reload. It stops the Track if the Player removed the Theme. A fresh game launch always starts a new Track.
-- If the Theme has at least one Track, or a Video clip with a Sound, MTF mutes Zomboid's Music and Sound Effects channels. With neither, Zomboid's Music plays untouched.
+- If the Theme has at least one Track, or a Video clip with a Sound, MTF mutes Zomboid's Music and Sound Effects channels. With neither, Zomboid's Music plays untouched. The Zomboid Soundtrack's **Menu Music** also leaves the base game's Music playing at the Player's Music volume.
+- Changing the Theme, or switching into or out of **Menu Music**, reloads Lua once the Player accepts. Any other Music change applies at once.
 
 ---
 
@@ -191,6 +251,8 @@ Menu Theme Template's `MTT_Theme.lua` shows `musicKindSetting` in use.
 | `Config.MUSIC_FADE_IN_MS` | `3000` | Fade-in time of each Track as it starts |
 | `Config.UI_SOUND_VOLUME` | `1.5` | Starting default for the click, hover and launch Sounds |
 | `Config.UI_SOUND_MAX_GAIN` | `3.0` | The loudest the UI Sound slider can go. At 100%, the click, hover and launch Sounds play at this multiple of the volume recorded in the file. `3.0` is three times as loud. `UI_SOUND_VOLUME` above is on the same scale |
+
+Music Volume, Video Sound Volume and UI Sound Volume are saved once and shared by every Theme. Switching Themes keeps the Player's levels. The values above only set the starting levels, used until the Player first moves a slider.
 
 Put these values in a table and pass it to `registerTheme` as `config`:
 

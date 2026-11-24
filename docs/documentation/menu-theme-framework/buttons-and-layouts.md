@@ -41,13 +41,14 @@ With **two or more** Layouts, the Menu Theme Settings window gets a **Button Lay
 | `"carousel"` | One option shown at a time, with arrows either side |
 | `"cards"` | Graphic Cards. A horizontal row by default, a vertical column with `cardOrientation = "vertical"` |
 
-GTA Menu Theme offers all four, with two flavours of Cards:
+GTA Menu Theme offers all four, with a second `keep` Layout (Stacked) and two flavours of Cards:
 
 From `GMT_Theme.lua`:
 
 ```lua
 	layouts = {
 		{ id = "rail", name = "IGUI_GMT_LayoutRail", preset = "keep", alignY = GMT_RailCentreY },
+		{ id = "left", name = "IGUI_GMT_LayoutLeft", preset = "keep", alignY = GMT_LeftCentreY, alignX = GMT_LeftX },
 		{ id = "strip", name = "IGUI_GMT_LayoutStrip", preset = "strip" },
 		{ id = "carousel", name = "IGUI_GMT_LayoutCarousel", preset = "carousel" },
 		{ id = "cards_wide", name = "IGUI_GMT_LayoutCardsWide", preset = "cards", cardWidth = 1228 },
@@ -57,6 +58,30 @@ From `GMT_Theme.lua`:
 
 
 In the `rail` Layout above, `alignY` is `GMT_RailCentreY`, a function GTA Menu Theme defines. It returns the vertical centre the list should sit on (a little below the middle of the window), or `nil` when the window is not close to 16:9. `nil` leaves the list where vanilla puts it.
+
+### The Stacked Layout
+
+The `left` Layout above is a Stacked list: a `keep` Layout that moves the vanilla list beside the Menu Theme Settings button, level with the middle of the screen. It combines `alignY` and `alignX`. `MenuThemeFramework.optionsButtonRect()` returns `{ x, y, w, h }` for the Settings button as it is on screen right now, or `nil` when there is no Main Menu. A Layout uses it to line up with the button.
+
+From `GMT_Theme.lua`:
+
+```lua
+local function GMT_LeftCentreY(ctx)
+	return ctx.height / 2
+end
+
+local function GMT_LeftX(ctx)
+	local icon = MenuThemeFramework.optionsButtonRect and MenuThemeFramework.optionsButtonRect()
+	if icon then
+		local theme = MenuThemeFramework.theme
+		local pad = theme and type(theme.menu) == "table" and theme.menu.listHighlightPad
+		return icon.x + (type(pad) == "number" and pad or 6)
+	end
+	return nil
+end
+```
+
+`GMT_LeftX` adds the Theme's `listHighlightPad` to the Settings button's left edge. The hover box then lines up with the button and the text sits inside it. Returning `nil` leaves the list where vanilla puts it.
 
 ### Placing the Buttons
 
@@ -99,50 +124,42 @@ The hover highlight of the vanilla list, the Strip and the Carousel can use the 
 
 ## The Button Font
 
-Draw the vanilla Buttons in the Theme's own font. `menu.buttonFont` is a font name, or a **function** that returns the font (and optionally a check texture). A function lets a Player Setting pick the font live:
+A Theme ships its own Button Fonts as bitmap font files in its own Mod. MTF draws them itself, which keeps a font from colliding with another Theme's. List them in `menu.fonts`:
 
 From `GMT_Theme.lua`:
 
 ```lua
-local BUTTON_FONTS = {
-    inter = { "MainMenu1", "media/fonts/EN/mainfont_0.png" },
-    barlow = { "MainMenu2", "media/fonts/EN/mainfont2_0.png" },
-}
-
-local function GMT_ButtonFont()
-    local choice = MTF_Settings.get("GMT.MenuFont")
-    local font = BUTTON_FONTS[choice]
-    if not font then
-        return nil
-    end
-    return font[1], font[2]
-end
+		fonts = {
+			{ id = "inter", name = "IGUI_GMT_FontInter", fnt = "media/fonts/GMT/GMT_Inter.fnt" },
+			{ id = "barlow", name = "IGUI_GMT_FontBarlow", fnt = "media/fonts/GMT/GMT_Barlow.fnt" },
+		},
+		defaultFont = "barlow",
+		fontSetting = "MenuFont",
 ```
 
+| Field | Usage |
+|:---|:---|
+| `fonts` | One entry per font: an `id`, a `name` (plain text or a translation key, shown to the Player) and the `fnt` file |
+| `defaultFont` | The `id` of the font used until the Player chooses. Without it, the first font in the list |
+| `fontSetting` | Optional. The `key` of an older Setting of the Theme whose saved value (a font `id`, or `"vanilla"`) is still honoured. A Player keeps a choice made before MTF drew the fonts |
 
-Used as:
+The Menu Theme Settings window gets a **Button Font** choice on the Display tab. It lists the fonts of **every** installed Theme, plus the base game's own font. A Player can use one Theme's font in another. Name each file after the Theme (`GMT_Inter.fnt` with its atlas `GMT_Inter_0.png` in the same folder). The Player's Font Size picks the matching copy from `media/fonts/<Prefix>/1x` to `4x` when the Theme ships them. Otherwise it uses the file in `media/fonts/<Prefix>/` itself.
 
-```lua
-menu = { holdUntilReady = true, holdMusic = true, buttonFont = GMT_ButtonFont },
-```
-
-`menu.buttonFontCheck` names the font's atlas. MTF only switches when that texture loads, falling back to vanilla instead of drawing nothing if the font file is missing. Ship the fonts in `media/fonts/EN/`. **The font file names are fixed** (`mainfont.fnt` and `mainfont2.fnt`, with their atlases) and cannot be prefixed. See [Files MTF Finds by Name](reference.md#files-mtf-finds-by-name).
+!!! note "The Older Method"
+    `menu.buttonFont` (with `menu.buttonFontCheck`) still works. It fills one of the base game's two font slots, `MainMenu1` and `MainMenu2`, with files named `mainfont.fnt` and `mainfont2.fnt` in `media/fonts/EN/`. Those names are fixed and cannot be prefixed. Two Themes shipping them collide, whichever is active. MTF falls back to the base game's font for the Theme that lost. New Themes should use `fonts`. See [Files MTF Finds by Name](reference.md#files-mtf-finds-by-name).
 
 ### Making a Font from a .ttf or .otf File
 
-Build 42 draws text with bitmap fonts. A bitmap font is a `.fnt` file (the glyph positions, in the AngelCode text format) and a PNG atlas (the glyphs). The game cannot load a `.ttf` or `.otf` directly, so convert it first.
+Build 42 draws text with bitmap fonts. A bitmap font is a `.fnt` file (the glyph positions, in the AngelCode text format) and a PNG atlas (the glyphs). The game cannot load a `.ttf` or `.otf` directly. Convert it first.
 
 1. Open a free bitmap font generator that exports the AngelCode format with PNG output, such as [SnowB Bitmap Font](https://snowb.org/) (in the browser) or [AngelCode BMFont](https://www.angelcode.com/products/bmfont/). Choose the text `.fnt` format.
 2. Load the font file and generate the glyph atlas. Check that the `.fnt` opens as plain text and starts with lines such as `info face=...`.
-3. Name the files `mainfont.fnt` and `mainfont_0.png` for the `MainMenu1` slot, or `mainfont2.fnt` and `mainfont2_0.png` for `MainMenu2`. The atlas name must match the `page file=` line inside the `.fnt`.
-4. Generate five sizes, one for each Font Size option in the game's Settings. Place the smallest in `media/fonts/EN/` and the others in `media/fonts/EN/1x`, `2x`, `3x` and `4x`, each with the same file names.
-5. Set `menu.buttonFont` to `"MainMenu1"` (or `"MainMenu2"`) and `menu.buttonFontCheck` to the atlas path, for example `"media/fonts/EN/mainfont_0.png"`.
+3. Name the files after the Theme, for example `EMT_Inter.fnt` and `EMT_Inter_0.png`. The atlas name must match the `page file=` line inside the `.fnt`.
+4. Generate five sizes, one for each Font Size option in the game's Settings. Place the smallest in `media/fonts/EMT/` and the others in `media/fonts/EMT/1x`, `2x`, `3x` and `4x`, each with the same file names.
+5. List the font in `menu.fonts` with its `id`, `name` and `fnt` path.
 6. Include the font's licence text in the Mod. Open fonts such as the SIL Open Font License ones need it shipped alongside.
 
-The Menu Theme Template ships two fonts set up this way (Pixelify Sans and Germania One) and a Menu Font Setting that switches between them.
-
-!!! warning
-    Only one Mod's `mainfont.fnt` can be active. If two Mods ship the same font file name, the one that loads last replaces the other, whichever Theme is active.
+The Menu Theme Template ships two fonts set up this way (Pixelify Sans and Germania One), offered in the Button Font choice.
 
 ---
 
@@ -221,5 +238,11 @@ ctx.menu.setVersionLineHidden(true)   -- hide the "Version 42.x" line at the bot
 ```
 
 The click on that line (which copies the git revision) is removed along with its text. It is safe to call every frame and affects the title screen only. Players can also hide the line themselves with **Hide Game Version** in the Menu Theme Settings window.
+
+```lua
+ctx.menu.listCrowded()                -- true when the vanilla list is too tall to sit under the Logo
+```
+
+`listCrowded()` returns `true` at 1080p or lower, in a plain `keep` Layout, when the Player's Font Size is large enough for the vanilla list to run into the Logo. A Theme can use it to move the Logo out of the way. GTA Menu Theme does this in its `logo.place` function, moving the Logo to the top-right corner.
 
 ---
