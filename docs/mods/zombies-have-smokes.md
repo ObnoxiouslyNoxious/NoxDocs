@@ -4,11 +4,9 @@
 
 ![Zombies Have Smokes](../assets/img/mods/steam/zombies-have-smokes/preview.jpg){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3728443049){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3728443049)
-
-**Recommended Build:** 42.19+
+![Zombies Have Smokes badge](../assets/img/mods/steam/zombies-have-smokes/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

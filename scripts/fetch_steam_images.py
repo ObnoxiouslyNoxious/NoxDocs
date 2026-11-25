@@ -125,7 +125,7 @@ def sync_mod(slug, item_id, force):
         manifest[key] = {'file': name, 'url': url}
         print('  %-8s downloaded %s (%d KB)' % (key, name, len(data) // 1024))
         time.sleep(0.4)
-    keep = {m['file'] for m in manifest.values()} | {'manifest.json'}
+    keep = {m['file'] for m in manifest.values()} | {'manifest.json', 'badge.svg'}  # badge.svg is written by fetch_badges.py
     for f in os.listdir(folder):
         if f not in keep:
             os.remove(os.path.join(folder, f))

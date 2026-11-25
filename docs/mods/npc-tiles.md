@@ -4,11 +4,9 @@
 
 ![NPC Tiles](../assets/img/mods/steam/npc-tiles/preview.gif){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3759853561){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3759853561)
-
-**Recommended Build:** 42.15+
+![NPC Tiles badge](../assets/img/mods/steam/npc-tiles/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

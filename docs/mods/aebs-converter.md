@@ -4,11 +4,9 @@
 
 ![AEBS Imperial and Metric Display preview](../assets/img/mods/steam/aebs-converter/preview.jpg){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3733578471){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3733578471)
-
-**Recommended Build:** 42.16+
+![AEBS Imperial & Metric Display badge](../assets/img/mods/steam/aebs-converter/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

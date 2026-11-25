@@ -7,12 +7,13 @@
 </div>
 
 This section is for Modders and Developers who want to build on top of or integrate into **ObnoxiouslyNoxious's** Project Zomboid Mods. 
-Documentation is split into two Categories:
+Documentation is split into three Categories:
 
 | Category |Purpose| Integration |
 |:---|:---|:---|
 | **Framework** | Provides the core structure for a Mod to build on, leaving its Author free to focus on content instead of recreating the foundation | Register the Mod with the Framework, then build within the structure it provides |
 | **API** | Offers a set of functions that let one Mod use another Mod's features directly | Check the API is loaded, then call its functions from the Mod's own code |
+| **Tools** | Standalone helpers that assist with Mod Development | Use the Tool independently, based on Development needs |
 
 ## Framework
 
@@ -32,16 +33,37 @@ Documentation is split into two Categories:
 -   **[Dynamic Challenges API](api/dynamic-challenges.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">API</span>
 
-    Lets other Mods read Challenge progress and react to Challenge events.
+    Allows other Mods to read Challenge progress and react to Challenge events.
 
 -   **[NPC Tiles API](api/npc-tiles.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">API</span>
 
-    Lets other Mods place and manage persistent NPC Tiles from server-side code.
+    Enables other Mods to place and manage persistent NPC Tiles from server-side code.
 
 -   **[XP Ranks API](api/xp-ranks.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">API</span>
 
     Lets other Mods award Rank XP, read Ranks and react to Rank Ups.
+
+</div>
+
+## Tools
+
+<div class="grid cards" markdown>
+
+-   **[Menu Theme Builder](menu-theme-builder/index.md)**
+    <span class="pz-tag">B42</span><span class="pz-tag">Tool</span>
+
+    Builds a complete Main Menu Theme for Menu Theme Framework from a set of forms, in the browser. No Lua to write.
+
+-   **[Project Calcoid](tools/project-calcoid.md)**
+    <span class="pz-tag">Tool</span>
+
+    Converts Project Zomboid tile coordinates between absolute coordinates and WorldX, WorldY, PosX and PosY.
+
+-   **[PZ Log Viewer](tools/pz-log-viewer.md)**
+    <span class="pz-tag">Tool</span>
+
+    Shows the client and server logs side by side, with errors, warnings and stack traces highlighted. Runs in the browser and reads the logs locally.
 
 </div>

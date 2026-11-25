@@ -4,11 +4,9 @@
 
 ![GTA Menu Theme preview](../assets/img/mods/steam/gta-menu-theme/preview.gif){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3836840382){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3836840382)
-
-**Recommended Build:** 42.19+
+![GTA Menu Theme badge](../assets/img/mods/steam/gta-menu-theme/badge.svg){ .mod-badge .off-glb }
 
 </div>
 
@@ -23,6 +21,7 @@ It requires [Menu Theme Framework (MTF)](../documentation/menu-theme-framework/i
 ## Gallery
 
 <div class="gallery-grid" markdown>
+![GTA Menu Theme screenshot 1](../assets/img/mods/steam/gta-menu-theme/1.jpg) ![GTA Menu Theme screenshot 2](../assets/img/mods/steam/gta-menu-theme/2.jpg) ![GTA Menu Theme screenshot 3](../assets/img/mods/steam/gta-menu-theme/3.jpg) ![GTA Menu Theme screenshot 4](../assets/img/mods/steam/gta-menu-theme/4.jpg) ![GTA Menu Theme screenshot 5](../assets/img/mods/steam/gta-menu-theme/5.jpg) ![GTA Menu Theme screenshot 6](../assets/img/mods/steam/gta-menu-theme/6.jpg) ![GTA Menu Theme screenshot 7](../assets/img/mods/steam/gta-menu-theme/7.jpg) ![GTA Menu Theme screenshot 8](../assets/img/mods/steam/gta-menu-theme/8.jpg)
 </div>
 
 ## Features

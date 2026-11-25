@@ -141,7 +141,9 @@ Mod Information including Overview, Features, Mechanics, Settings, Compatibility
 
 </div>
 
-Documentation for Framework Mods and API References for Mods exposing a public API. Intended for Modders and Developers.
+Documentation for Framework Mods, API References for Mods exposing a public API and Tools for Mod Development. Intended for Modders and Developers.
+
+## Framework
 
 <div class="grid cards" markdown>
 
@@ -150,19 +152,46 @@ Documentation for Framework Mods and API References for Mods exposing a public A
 
     A Framework for building Main Menu Themes with custom Audio, Images and Video. No Java and no manual installation.
 
+</div>
+
+## API
+
+<div class="grid cards" markdown>
+
 -   **[Dynamic Challenges API](documentation/api/dynamic-challenges.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">API</span>
 
-    Lets other Mods read Challenge progress and react to Challenge events.
+    Allows other Mods to read Challenge progress and react to Challenge events.
 
 -   **[NPC Tiles API](documentation/api/npc-tiles.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">API</span>
 
-    Lets other Mods place and manage persistent NPC Tiles from server-side code.
+    Enables other Mods to place and manage persistent NPC Tiles from server-side code.
 
 -   **[XP Ranks API](documentation/api/xp-ranks.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">API</span>
 
     Lets other Mods award Rank XP, read Ranks and react to Rank Ups.
+
+</div>
+
+## Tools
+
+<div class="grid cards" markdown>
+
+-   **[Menu Theme Builder](documentation/menu-theme-builder/index.md)**
+    <span class="pz-tag">B42</span><span class="pz-tag">Tool</span>
+
+    Builds a complete Main Menu Theme for Menu Theme Framework from a set of forms, in the browser. No Lua to write.
+
+-   **[Project Calcoid](documentation/tools/project-calcoid.md)**
+    <span class="pz-tag">Tool</span>
+
+    Converts Project Zomboid tile coordinates between absolute coordinates and WorldX, WorldY, PosX and PosY.
+
+-   **[PZ Log Viewer](documentation/tools/pz-log-viewer.md)**
+    <span class="pz-tag">Tool</span>
+
+    Shows the client and server logs side by side, with errors, warnings and stack traces highlighted. Runs in the browser and reads the logs locally.
 
 </div>

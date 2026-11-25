@@ -4,11 +4,9 @@
 
 ![<Mod Name>](../assets/img/mods/<slug>.png){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=<WorkshopID>){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=<WorkshopID>)
-
-**Recommended Build:** 42.x+
+![<Mod Name> badge](../assets/img/mods/steam/<slug>/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

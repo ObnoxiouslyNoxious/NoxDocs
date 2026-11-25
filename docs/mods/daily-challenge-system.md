@@ -4,11 +4,9 @@
 
 ![Dynamic Challenges & Leaderboard](../assets/img/mods/steam/daily-challenge-system/preview.gif){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3752111970){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3752111970)
-
-**Recommended Build:** 42.19+
+![Dynamic Challenges & Leaderboard badge](../assets/img/mods/steam/daily-challenge-system/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

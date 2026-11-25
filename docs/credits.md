@@ -24,7 +24,7 @@ Translations for Project Zomboid's supported Languages. Any Language not listed 
 
 ## Character Design
 
-| Name | Mods |
+| Artist | Mods |
 |:---|:---|
 | [Creator](https://www.instagram.com/creator_imagines_268){target="_blank"} | [NPC Tiles](mods/npc-tiles.md) |
 

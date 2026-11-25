@@ -1,7 +1,9 @@
-{#- Material footer, changed so Previous and Next only link between the Menu Theme Framework pages -#}
-{% set mtfSection = "documentation/menu-theme-framework/" %}
-{% set showPrev = page.previous_page and page.url.startswith(mtfSection) and page.previous_page.url.startswith(mtfSection) %}
-{% set showNext = page.next_page and page.url.startswith(mtfSection) and page.next_page.url.startswith(mtfSection) %}
+{#- Material footer, changed so Previous and Next only link between the pages of one documentation set (Menu Theme Framework, Menu Theme Builder) -#}
+{% set sections = ["documentation/menu-theme-framework/", "documentation/menu-theme-builder/"] %}
+{% set ns = namespace(section="") %}
+{% for s in sections %}{% if page and page.url and page.url.startswith(s) %}{% set ns.section = s %}{% endif %}{% endfor %}
+{% set showPrev = ns.section and page.previous_page and page.previous_page.url.startswith(ns.section) %}
+{% set showNext = ns.section and page.next_page and page.next_page.url.startswith(ns.section) %}
 <footer class="md-footer">
   {% if "navigation.footer" in features %}
     {% if showPrev or showNext %}

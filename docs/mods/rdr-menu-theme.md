@@ -4,11 +4,9 @@
 
 ![RDR Menu Theme preview](../assets/img/mods/steam/rdr-menu-theme/preview.gif){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3836837888){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3836837888)
-
-**Recommended Build:** 42.22+ (42.19+ shows still images in place of the Videos)
+![RDR Menu Theme badge](../assets/img/mods/steam/rdr-menu-theme/badge.svg){ .mod-badge .off-glb }
 
 </div>
 
@@ -23,6 +21,7 @@ It requires [Menu Theme Framework (MTF)](../documentation/menu-theme-framework/i
 ## Gallery
 
 <div class="gallery-grid" markdown>
+![RDR Menu Theme screenshot 1](../assets/img/mods/steam/rdr-menu-theme/1.jpg) ![RDR Menu Theme screenshot 2](../assets/img/mods/steam/rdr-menu-theme/2.jpg) ![RDR Menu Theme screenshot 3](../assets/img/mods/steam/rdr-menu-theme/3.jpg) ![RDR Menu Theme screenshot 4](../assets/img/mods/steam/rdr-menu-theme/4.jpg) ![RDR Menu Theme screenshot 5](../assets/img/mods/steam/rdr-menu-theme/5.jpg) ![RDR Menu Theme screenshot 6](../assets/img/mods/steam/rdr-menu-theme/6.jpg) ![RDR Menu Theme screenshot 7](../assets/img/mods/steam/rdr-menu-theme/7.jpg)
 </div>
 
 ## Features
@@ -160,6 +159,8 @@ The Video locations are:
 | New Music, True Moozic, True Music, Maelstrom's Music | Their Music Packs appear in the Music Source setting and play on the Main Menu. Maelstrom's Music needs a game relaunch after its Pack is first enabled |
 
 ## Compatibility
+
+**Videos:** Require Build 42.22+
 
 | Build | SP | Hosted MP | Dedicated MP |
 |:---:|:---:|:---:|:---:|

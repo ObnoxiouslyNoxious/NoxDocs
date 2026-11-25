@@ -4,11 +4,9 @@
 
 ![DeadSplit](../assets/img/mods/steam/deadsplit/preview.gif){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3795485367){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3795485367)
-
-**Recommended Build:** 42.22+
+![DeadSplit badge](../assets/img/mods/steam/deadsplit/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

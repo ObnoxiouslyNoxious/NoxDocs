@@ -4,11 +4,9 @@
 
 ![Menu Theme Framework preview](../assets/img/mods/steam/menu-theme-framework/preview.gif){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span><span class="pz-tag">Framework</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3836836552){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3836836552)
-
-**Recommended Build:** 42.19+
+![Menu Theme Framework badge](../assets/img/mods/steam/menu-theme-framework/badge.svg){ .mod-badge .off-glb }
 
 </div>
 
@@ -23,10 +21,12 @@ The Workshop item also includes the Menu Theme Template as a separate Mod. It is
 !!! tip "Creating a Theme?"
     Start with the [Menu Theme Framework Guide](../documentation/menu-theme-framework/index.md) for the file tree, Theme registration, Settings and full API reference.
 
+    For a Theme built from forms with no Lua to write, use [Menu Theme Builder](../documentation/menu-theme-builder/index.md).
+
 ## Gallery
 
 <div class="gallery-grid" markdown>
-
+![Menu Theme Framework screenshot 1](../assets/img/mods/steam/menu-theme-framework/1.jpg) ![Menu Theme Framework screenshot 2](../assets/img/mods/steam/menu-theme-framework/2.jpg) ![Menu Theme Framework screenshot 3](../assets/img/mods/steam/menu-theme-framework/3.jpg)
 </div>
 
 ## Features

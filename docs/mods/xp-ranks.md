@@ -4,11 +4,9 @@
 
 ![XP Ranks](../assets/img/mods/steam/xp-ranks/preview.jpg){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3799796873){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3799796873)
-
-**Recommended Build:** 42.19+
+![XP Ranks badge](../assets/img/mods/steam/xp-ranks/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

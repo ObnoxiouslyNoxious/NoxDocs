@@ -4,11 +4,9 @@
 
 ![Skill Master crafting preview](../assets/img/mods/steam/skill-master/preview.gif){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3736268686){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3736268686)
-
-**Recommended Build:** 42.15+
+![Skill Master badge](../assets/img/mods/steam/skill-master/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

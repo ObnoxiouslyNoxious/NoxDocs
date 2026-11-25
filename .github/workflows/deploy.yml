@@ -23,6 +23,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Refresh each Mod's multi-badge from its Steam description
+        run: python scripts/fetch_badges.py --live-only
+        continue-on-error: true
       - run: mkdocs build
       - uses: actions/upload-pages-artifact@v3
         with:

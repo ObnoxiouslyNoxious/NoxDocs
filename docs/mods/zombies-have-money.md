@@ -4,11 +4,9 @@
 
 ![Zombies Have Money](../assets/img/mods/steam/zombies-have-money/preview.gif){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3728275018){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3728275018)
-
-**Recommended Build:** 42.19+
+![Zombies Have Money badge](../assets/img/mods/steam/zombies-have-money/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

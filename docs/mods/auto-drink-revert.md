@@ -4,11 +4,9 @@
 
 ![Auto-Drink Revert](../assets/img/mods/steam/auto-drink-revert/preview.gif){ .mod-icon }
 
-<span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+[:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3737205872){ .md-button .md-button--primary target="_blank" }
 
-[:fontawesome-brands-steam-symbol: Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3737205872)
-
-**Recommended Build:** 42.19+
+![Auto-Drink Revert badge](../assets/img/mods/steam/auto-drink-revert/badge.svg){ .mod-badge .off-glb }
 
 </div>
 

@@ -112,4 +112,11 @@ nav:
           - "Dynamic Challenges": documentation/api/dynamic-challenges.md
           - "NPC Tiles": documentation/api/npc-tiles.md
           - "XP Ranks": documentation/api/xp-ranks.md
+      - Tools:
+          - "Menu Theme Builder":
+              - Menu Theme Builder: documentation/menu-theme-builder/index.md
+              - Reference: documentation/menu-theme-builder/reference.md
+              - Troubleshooting: documentation/menu-theme-builder/troubleshooting.md
+          - "Project Calcoid": documentation/tools/project-calcoid.md
+          - "PZ Log Viewer": documentation/tools/pz-log-viewer.md
   - Credits: credits.md
