@@ -238,7 +238,7 @@ musicWidget = {
 - The Player can pick **Shuffle**, **Random - Looped** or one forced Track in the Audio tab. A forced Track loops.
 - Music stops immediately when the Player starts or loads a game, joins or hosts a server, or accepts the Mods screen.
 - Accepting changes in the Mods screen reloads Lua. MTF keeps the same Track playing through the reload. It stops the Track if the Player removed the Theme. A fresh game launch always starts a new Track.
-- If the Theme has at least one Track, or a Video clip with a Sound, MTF mutes Zomboid's Music and Sound Effects channels. With neither, Zomboid's Music plays untouched. The Zomboid Soundtrack's **Menu Music** also leaves the base game's Music playing at the Player's Music volume.
+- If the Theme has at least one Track, or a Video clip with a Sound, MTF mutes Zomboid's Music and Sound Effects channels. With neither, MTF mutes only the Sound Effects and Zomboid's Music plays. The Zomboid Soundtrack's **Menu Music** also leaves the base game's Music playing at the Player's Music volume.
 - Changing the Theme, or switching into or out of **Menu Music**, reloads Lua once the Player accepts. Any other Music change applies at once.
 
 ---

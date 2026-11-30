@@ -74,6 +74,27 @@ Outside a callback (where there is no `ctx`), read through the store directly wi
 local choice = MTF_Settings.get("EMT.Style")
 ```
 
+### Links and Pictures
+
+An entry may also carry `links`, shown under its `rows`. The Player can open them with a mouse or controller.
+
+```lua
+credits = {
+    { header = "Voices:", links = {
+        { before = "Recorded by ", text = "Their Name", url = "https://steamcommunity.com/id/example" },
+        { image = "media/ui/credits/EMT_Link.png", height = 96, url = "https://steamcommunity.com/sharedfiles/filedetails/?id=1" },
+    } },
+},
+```
+
+| Field | Usage |
+|:---|:---|
+| `text` | The link's words (plain text or a translation key) |
+| `url` | An `https://` address, opened in the Steam overlay. Other addresses are ignored. Without a `url`, the entry is only a line or a picture |
+| `image` | A picture to show, or to click when there is a `url`. Picture links sit side by side |
+| `height` | The picture's height in pixels |
+| `before` | Plain text ahead of a text link, on the same line |
+
 ---
 
 ## The Menu Theme Settings Window
@@ -92,16 +113,20 @@ The DISPLAY tab lists, in this order:
 1. **Theme**, when more than one Theme is installed
 2. The Theme's Setting with the key `SubTheme`, if it has one
 3. **Button Layout**, when the Theme offers two or more Layouts
-4. **Button Font**
+4. **Button Font**, hidden while the Theme forces one with `menu.fontOverride`
 5. **Slideshow Animation**: the Theme's Setting with the key `Transition`, or MTF's own row for a Theme using the built-in `backgrounds` Slideshow
 6. The Theme's Settings marked `first = true`
 7. **Background Images**, only for the built-in Slideshow
 8. The Theme's Settings that sit above the Logo row (a `key` starting with `Logo`, or `before = "replaceLogo"`)
 9. **Replace Main Menu Logo**, only if the Mod ships `<assetPrefix>_Menu_Logo.png`
-10. **Hide Game Version**, always shown
-11. **Logo Size**
-12. **Transition Speed**, unless the Theme sets `transitionSpeed = false`
-13. The Theme's other Settings
+10. **Hide Main Menu Logo**, always shown
+11. **Hide Game Version**, always shown
+12. **Logo Size**
+13. **Transition Speed**, unless the Theme sets `transitionSpeed = false`
+14. The Theme's other Settings
+15. The **Reset to Theme Defaults** button
+
+**Reset to Theme Defaults** takes a second press to confirm. It returns the active Theme's settings, the volumes and **Hide Main Menu Logo** to their defaults. The chosen Theme and the Music Widget's settings stay as they are.
 
 Changing the Theme or the Music Source waits for **Accept**. A hint beside the button says so.
 

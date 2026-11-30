@@ -28,8 +28,10 @@ With **two or more** Layouts, the Menu Theme Settings window gets a **Button Lay
 | `cardOrientation` | `cards` preset only: `"vertical"` for a column on the left. Anything else is the horizontal row |
 | `alignY` | `function(ctx)` returning a screen y. On a `keep` Layout the vanilla list moves, as a whole, up or down until the vertical centre of its middle visible Button sits at that y. On a vertical `cards` Layout the column of Cards is centred on that y. Return `nil` to leave things where they are. The list is never pushed past the bottom of the screen |
 | `alignX` | `keep` Layout: `function(ctx)` returning the x of the list's left edge (where the Button text starts). Never left of the screen edge |
+| `offsetX` | `keep` Layout: a number of pixels at 1080p added to `alignX` (positive moves the list right). Only used with `alignX` |
 | `shiftY` | `keep` Layout: `function(ctx)` returning a number of pixels to move the vanilla list up (negative) or down from where vanilla puts it. Ignored when `alignY` is set |
 | `carouselAlign` | `carousel` preset only: `"centre"` centres the row on the screen width. The default is bottom left, beside the options icon |
+| `carouselBar` | `carousel` preset only: `true` draws the Strip bar behind the row, only as wide as the row needs |
 | `underLogo` | `cards` preset only: `false` lets a vertical column start at the top margin instead of staying below the Logo, for a Theme whose Logo is centred |
 
 ### Presets
@@ -41,13 +43,14 @@ With **two or more** Layouts, the Menu Theme Settings window gets a **Button Lay
 | `"carousel"` | One option shown at a time, with arrows either side |
 | `"cards"` | Graphic Cards. A horizontal row by default, a vertical column with `cardOrientation = "vertical"` |
 
-GTA Menu Theme offers all four, with a second `keep` Layout (Stacked) and two flavours of Cards:
+GTA Menu Theme offers all four, with two further `keep` Layouts (Raised and Stacked) and two flavours of Cards:
 
 From `GMT_Theme.lua`:
 
 ```lua
 	layouts = {
 		{ id = "rail", name = "IGUI_GMT_LayoutRail", preset = "keep", alignY = GMT_RailCentreY },
+		{ id = "raised", name = "IGUI_GMT_LayoutRaised", preset = "keep", alignY = GMT_RaisedCentreY },
 		{ id = "left", name = "IGUI_GMT_LayoutLeft", preset = "keep", alignY = GMT_LeftCentreY, alignX = GMT_LeftX },
 		{ id = "strip", name = "IGUI_GMT_LayoutStrip", preset = "strip" },
 		{ id = "carousel", name = "IGUI_GMT_LayoutCarousel", preset = "carousel" },
@@ -58,6 +61,16 @@ From `GMT_Theme.lua`:
 
 
 In the `rail` Layout above, `alignY` is `GMT_RailCentreY`, a function GTA Menu Theme defines. It returns the vertical centre the list should sit on (a little below the middle of the window), or `nil` when the window is not close to 16:9. `nil` leaves the list where vanilla puts it.
+
+### The Raised Layout
+
+Raised is the vanilla list moved up so that its middle sits at the middle of the screen. It is a `keep` Layout with an `alignY`:
+
+```lua
+{ id = "raised", name = "Raised", preset = "keep", alignY = function(ctx) return ctx.height / 2 end },
+```
+
+MTF keeps the list below the Logo, and scrolls it when it cannot fit.
 
 ### The Stacked Layout
 
@@ -119,6 +132,10 @@ The hover highlight of the vanilla list, the Strip and the Carousel can use the 
 | `stripHighlight` | `"caption"`: the Strip's and the Carousel's hover highlight is the painted caption bar, with the text left as it is |
 | `listHighlightTint` | `{ r, g, b }`: tint of the caption art when used as a highlight |
 | `listHighlightPad` | Pixels, making the highlight the longest Button text plus this much on each side instead of vanilla's box |
+| `highlightColor` | `{ r, g, b, a }`, each 0 to 1: the colour and opacity of the hover box of the `"white"` highlight, the Strip and the Carousel. Default: white. The text turns black only on a light box |
+| `highlightBackedFonts` | `false` draws no hover box under a font with its own backing. Its label still swaps to black on white |
+| `textColor` | `{ r, g, b }`, each 0 to 1: the colour of the Button text in the vanilla list, the Strip, the Carousel and the Cards. It is multiplied into the colour each place already uses |
+| `textColorInverted` | `{ r, g, b }`: the colour the text turns on a hover box that inverts it. Default: black |
 
 ---
 
@@ -147,6 +164,27 @@ The Menu Theme Settings window gets a **Button Font** choice on the Display tab.
 
 !!! note "The Older Method"
     `menu.buttonFont` (with `menu.buttonFontCheck`) still works. It fills one of the base game's two font slots, `MainMenu1` and `MainMenu2`, with files named `mainfont.fnt` and `mainfont2.fnt` in `media/fonts/EN/`. Those names are fixed and cannot be prefixed. Two Themes shipping them collide, whichever is active. MTF falls back to the base game's font for the Theme that lost. New Themes should use `fonts`. See [Files MTF Finds by Name](reference.md#files-mtf-finds-by-name).
+
+### Fonts with Their Own Backing
+
+A font can draw a strip behind each label, like a label maker tape. Add one line to its `.fnt` file, with values in the font's own pixels:
+
+```
+backing top=2 bottom=30 pad=6
+```
+
+The label turns black on white when hovered. The Strip draws no bar behind such a font unless `strip.keepBar` is `true`.
+
+### Forcing a Font
+
+`menu.fontOverride` is a `function(ctx)` that returns the `id` of one of the Theme's fonts, or `nil`. While it returns an `id`, that font is used whatever the Player chose, and the **Button Font** choice is hidden. For example, to force a font on the Cards Layouts:
+
+```lua
+fontOverride = function(ctx)
+    if ctx.menu.layoutId() == "cards_wide" then return "label" end
+    return nil
+end,
+```
 
 ### Making a Font from a .ttf or .otf File
 

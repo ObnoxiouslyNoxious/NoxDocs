@@ -23,7 +23,9 @@ Returns `true` once the Theme is registered and `false` if the table is invalid.
 | `modId` | string | no | below |
 | `config` | table of `Config` keys | no | [`MenuThemeFramework.Config`](#menuthemeframeworkconfig) |
 | `video` | `{ mode, clips, fadeMs }` | no | [Video](video.md) |
-| `vanillaLogo` | `"plain"` or `"stroke"` | no | [Graphics](images.md#logos) |
+| `videoVolumeVisible` | `function(ctx)` | no | [Video](video.md#the-video-sound-volume-slider) |
+| `videoVolumeLabel` | string or `function(ctx)` | no | [Video](video.md#the-video-sound-volume-slider) |
+| `vanillaLogo` | `"plain"`, `"stroke"` or `function(ctx)` | no | [Graphics](images.md#logos) |
 | `cardPhoto` | `function(buttonId)` | no | [Graphics](images.md#card-graphics) |
 | `cardWarm` | `function(buttonId)` | no | [Graphics](images.md#card-graphics) |
 | `loadCover` | `{ ready, fadeMs, maxHoldMs }` | no | [Graphics](images.md#load-cover) |
@@ -93,6 +95,11 @@ MenuThemeFramework.registerTheme({
         stripHighlight = nil,                -- "caption"
         listHighlightTint = nil,             -- { r, g, b }
         listHighlightPad = nil,              -- pixels
+        highlightColor = nil,                -- { r, g, b, a } of the hover box
+        highlightBackedFonts = true,         -- false: no hover box under a font with its own backing
+        textColor = nil,                     -- { r, g, b } of the Button text
+        textColorInverted = nil,             -- { r, g, b } of the text on a light hover box
+        fontOverride = nil,                  -- function(ctx) returning a font id to force
     },
     hooks = {
         onEnter = function(ctx) end,
@@ -138,6 +145,10 @@ The Menu Theme Settings window title, shown upper case. Plain text or a translat
 | `stripHighlight` | `"caption"`: the Strip's and the Carousel's hover highlight |
 | `listHighlightTint` | `{ r, g, b }` tint of the caption art used as a highlight |
 | `listHighlightPad` | Pixels either side of the longest Button text for the highlight |
+| `highlightColor` | `{ r, g, b, a }` of the hover box ([Buttons and Layouts](buttons-and-layouts.md#highlights)) |
+| `highlightBackedFonts` | `false` draws no hover box under a font with its own backing |
+| `textColor`, `textColorInverted` | The Button text colour, and its colour on a light hover box ([Buttons and Layouts](buttons-and-layouts.md#highlights)) |
+| `fontOverride` | `function(ctx)` returning a font `id` to force for the moment ([Buttons and Layouts](buttons-and-layouts.md#forcing-a-font)) |
 
 ### `hooks`
 
@@ -205,6 +216,7 @@ Most paths are the Theme's to choose, as anything given to MTF as a path (`backg
 | Art | Folder | File name | Notes |
 |:---|:---|:---|:---|
 | Main Menu Logo | `media/ui/logos/` | `<Prefix>_Menu_Logo.png` | Shown when **Replace Main Menu Logo** is on |
+| Logo stroke shape | `media/ui/logos/` | `<Logo file name>_Mask.png` | A white copy of the Logo's shape, for a `logo.strokeColor` other than black ([Graphics](images.md#logo-stroke)) |
 | Settings Button icon | `media/ui/icons/` | `<Prefix>_Options_Icon.png` | 240x240. A bundled icon is used if absent |
 | Strip bar | `media/ui/layout/` | `<Prefix>_Strip.png` | A plain black bar if absent |
 | Scroll arrow | `media/ui/layout/` | `<Prefix>_Arrow_H.png` | Facing left, 64x64 or 128x128 |
@@ -261,6 +273,7 @@ Pass the Theme's own values as `config = { ... }` in `registerTheme`. MTF applie
 | `VIDEO_FADE_IN_MS` | `3000` | How long a Video clip's paired Sound takes to fade in when the Main Menu opens, in milliseconds (0 = none). It does not fade again at each clip restart |
 | `LOGO_FADE_IN_MS` | `1000` | Logo fade-in |
 | `LOGO_DISPLAY_HEIGHT` | `nil` | Logo height in pixels at the reference width; `nil` = the texture's own height |
+| `LOGO_SCALE` | `100` | The **Logo Size** a new Player starts with, as a percentage, within `logo.minScale` and `logo.maxScale` |
 | `LAYOUT_DESIGN_ASPECT` | `16 / 9` | Shape of the design area (see [Graphics Scaling and Resolution](images.md#graphics-scaling-and-resolution-ctxlayout)) |
 | `LAYOUT_REFERENCE_WIDTH` | `1920` | Design-area width that sizes are authored for. Set 3840 for art drawn for 4K |
 | `UI_SOUND_VOLUME` | `1.5` | Default loudness (a gain) of the Main Menu click, hover and launch Sounds |

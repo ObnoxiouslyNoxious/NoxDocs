@@ -79,6 +79,7 @@ Open **Menu Theme Settings** from the button at the bottom-left of the Main Menu
 | Setting | Default | Range | Description |
 |:---|:---|:---|:---|
 | Replace Main Menu Logo | On | On or Off | Shows the RDR style Logo instead of the vanilla Main Menu Logo |
+| Hide Main Menu Logo | Off | On or Off | Shows no Main Menu Logo. Applies to every Menu Theme |
 | Hide Game Version | On | On or Off | Shows or hides the game version line |
 | Logo Size | 100% | 50 to 100% | Changes the size of the Main Menu Logo |
 | Button Layout | Horizontal Cards | Zomboid, Strip, Carousel or Horizontal Cards | Changes the position and style of the Main Menu Buttons |

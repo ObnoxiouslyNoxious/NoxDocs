@@ -120,6 +120,9 @@ MenuThemeFramework.registerTheme({
 | `soundVolume` | 0 to 100: this clip's own Sound level, as a percentage of the Video Sound Volume slider the Player sets (default 100) |
 | `ambient` | A second Sound layered over the first, using any Sound Script name, one the Theme ships or a vanilla one (for example `"ambientOutsideDayWoods"`) |
 | `ambientVolume` | 0 to 100: the ambient Sound's level, as a percentage of the Video Sound Volume slider (default 100) |
+| `ambientOwnVolume` | `true` makes the ambient Sound follow `Config.VIDEO_VOLUME` instead of the slider, for a Theme that hides the slider |
+| `voice` | A spoken track started with the clip. Optional |
+| `voiceVolume` | 0 to 100: the voice's level (default 100). It does not follow the slider. A Theme may set it each frame from a Setting of its own |
 | `ambientDelay` | ms between the ambient Sound ending and playing again (0 means it loops with no gap). Not used by a Sound whose script has `loop = true` |
 | `restartSound` | `false` leaves the **Sound** running when the next clip uses the same Sound. Its Sound Script entry must have `loop = true`, letting the game loop it with no stop and start (a restart leaves a split-second gap). With both `restartVideo` and `restartSound` false, nothing happens at the boundary, with the two looping by themselves until they are realigned at the next Main Menu visit |
 | `restartVideo` | `false` on a clip that repeats itself. When the next clip is the same Video file, it is left running (it loops by itself) instead of being closed and reopened at the boundary. This avoids reopening the file on that frame, which can show as a one-frame glitch. The Video's own loop and the Sound's timer can then drift apart slowly until they are realigned at the next Main Menu visit. By default (`true`) the Video is closed and reopened at frame 0 |
@@ -190,6 +193,17 @@ This keeps a looping pair from drifting and chains the clips. `ctx.video.play` r
 
 !!! note "Video Requires Build 42.22+"
     The clips, timer and Sound all run on older builds, but only 42.22 can open a Video from a Mod folder. On 42.21 each clip shows its fallback `media/videos/<name>.bik.png` while its Sound plays.
+
+---
+
+## The Video Sound Volume Slider
+
+The Audio tab shows **Video Sound Volume** when a clip has a `sound`. Two `registerTheme` fields change that:
+
+| Field | Usage |
+|:---|:---|
+| `videoVolumeVisible` | `function(ctx)` returning `false` hides the slider, for example while the current clips have no `sound` |
+| `videoVolumeLabel` | The Theme's own name for the slider: a translation key, or a `function(ctx)` returning one or `nil` |
 
 ---
 

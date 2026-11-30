@@ -57,6 +57,10 @@ The Logo and the Buttons can animate in. By default the Logo does not slide and 
 | `logo.path` | function or `false` | `false` (off) | `function(ctx)` returning a Logo texture path (for example picked by a Setting), or `nil` for the normal Logo |
 | `logo.minScale` | number | `50` | The lowest value of the **Logo Size** slider in Menu Theme Settings, as a percentage of the Logo's own size |
 | `logo.maxScale` | number | `150` | The highest value of the **Logo Size** slider, as a percentage of the Logo's own size. The drawn Logo is held to this range |
+| `logo.hidden` | boolean | `false` | The Theme's default for showing no Main Menu Logo. The Player's **Hide Main Menu Logo** setting overrides it |
+| `logo.stroke` | boolean or function | `false` (off) | An outline around the Theme's own Logo ([Graphics](images.md#logo-stroke)) |
+| `logo.strokeWidth` | number | `2` | Outline thickness in pixels at 1080p, 1 to 10 |
+| `logo.strokeColor` | table | `{ r = 0, g = 0, b = 0 }` | Outline colour, each part 0 to 1 |
 | `reveal.waitForLayout` | boolean | `true` | Hold the vanilla Buttons (drawn at zero opacity) until the Layout's geometry has stopped changing. They never show compacted and then grow. This is a mechanism rather than a look, which is why it defaults to on |
 | `reveal.settleMs` | number | `100` | How long the geometry must stay unchanged before the Buttons appear (ms) |
 | `reveal.maxHoldMs` | number | `6000` | Never hold longer than this, whatever the geometry does (ms) |
@@ -116,6 +120,8 @@ Sizes and shapes. Used by the `cards` Layouts only.
 | `cards.look.captionAlpha` | number | `1` | Opacity of the black caption bar |
 | `cards.look.captionTint` | table | `{ r = 1, g = 1, b = 1 }` | Multiplied into the painted caption art (a white Graphic tinted black gives a black bar) |
 | `cards.look.captionOverhang` | number | `0` | Horizontal Cards: design pixels a selected Card's painted caption bar reaches past the Card on each side |
+| `cards.look.captionUnderBorder` | boolean | `false` | Horizontal Cards: draw the Card's black border over a selected Card's caption bar, so the bar sits inside it |
+| `cards.look.backing` | boolean | `true` | The black rectangle behind a Card. `false` suits Card art with transparent edges |
 | `cards.look.restTextGrey` | number | `1` | Vertical Cards: the caption text of an unselected Card (0 = black, 1 = white). It turns white as the Card is selected |
 | `cards.look.captionSlant` | number | `0` | Vertical Cards: pixels the end of the caption bar leans per row (0 = square) |
 | `cards.look.shadow` | table or `false` | `false` (off) | A soft inner shadow on the Graphic. `true` uses the defaults below. A table overrides fields |
@@ -124,6 +130,7 @@ Sizes and shapes. Used by the `cards` Layouts only.
 | `cards.look.outline.inMs` | number | `0` | Outline fade-in (0 = at once) |
 | `cards.look.outline.outMs` | number | `0` | Outline fade-out when the Card starts to shrink (0 = at once) |
 | `cards.look.outline.thickness` | number | `3` | Outline thickness in design pixels. `outline = false` removes the outline |
+| `cards.look.outline.color` | table | `{ r = 1, g = 1, b = 1 }` | Outline colour, each part 0 to 1 |
 
 Sub-tables that can be given instead of `true`:
 
@@ -164,6 +171,7 @@ The Strip bar, the arrows and the Settings icon are found by name and folder: `<
 | Field | Type | Plain default | What it does |
 |:---|:---|:---|:---|
 | `strip.fadeFraction` | number | `0` | How much of each end of the Strip art fades out (share of its width) |
+| `strip.keepBar` | boolean | `false` | Draw the Strip bar even under a Button Font that has its own backing |
 | `strip.alpha` | number | `1` | Opacity of the plain black bar drawn when there is no Strip art |
 | `arrows.idleTone` | number | `1` | The scroll arrows' colour when idle (0 = black, 1 = the art's own colour) |
 | `arrows.hoverTone` | number | `1` | The scroll arrows' colour when hovered |

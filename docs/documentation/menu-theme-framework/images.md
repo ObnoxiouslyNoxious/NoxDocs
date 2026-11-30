@@ -245,10 +245,22 @@ MenuThemeFramework.registerTheme({
 MTF always hides vanilla's own Logo and draws one itself, fading in over `Config.LOGO_FADE_IN_MS`.
 
 - Ship `media/ui/logos/<assetPrefix>_Menu_Logo.png` to use the Theme's own Logo (`assetPrefix` defaults to the Theme's `id`; set `assetPrefix = "EMT"` for `EMT_Menu_Logo.png`). The Player can turn it off with **Replace Main Menu Logo** in the Menu Theme Settings window, which shows MTF's bundled vanilla-style Project Zomboid Logo instead.
-- With no Logo file, MTF shows that vanilla-style Logo. Pick which one with `vanillaLogo = "plain"` (default) or `"stroke"` (the black-outlined variant, as GMT uses).
+- With no Logo file, MTF shows that vanilla-style Logo. Pick which one with `vanillaLogo = "plain"` (default) or `"stroke"` (the black-outlined variant, as GMT uses). It may also be a `function(ctx)` returning one of the two.
 - Size: `Config.LOGO_DISPLAY_HEIGHT` pixels at `LAYOUT_REFERENCE_WIDTH` of design-area width, scaling with the window. If it is `nil`, the Logo texture's own height is used.
 - Logo Size: the Player changes it with the **Logo Size** slider in Menu Theme Settings, from `logo.minScale` to `logo.maxScale` as a percentage of the Logo's own size (defaults 50 and 150). GTA Menu Theme sets `maxScale = 100`.
+- The size a new Player starts with is `Config.LOGO_SCALE`, default 100.
+- The Player can show no Logo at all with **Hide Main Menu Logo**, which applies to every Theme. A Theme can make that its default with `logo.hidden = true`.
 - Slide, placement and Logo variants are style, covered in [Logo and Reveal](cards-and-styling.md#logo-and-reveal).
+
+### Logo Stroke
+
+`logo.stroke = true` draws an outline around the Theme's own Logo. It can also be a `function(ctx)`, and is never drawn around MTF's bundled Logo. Set its thickness with `logo.strokeWidth` and its colour with `logo.strokeColor`.
+
+```lua
+logo = { stroke = true, strokeWidth = 3, strokeColor = { r = 1, g = 1, b = 1 } },
+```
+
+The game can only multiply a colour into a picture. For any colour other than black, ship a white copy of the Logo's shape beside it, named after the Logo with `_Mask` added (`EMT_Menu_Logo_Mask.png`). Without it, only a white Logo gets the colour right.
 
 ---
 

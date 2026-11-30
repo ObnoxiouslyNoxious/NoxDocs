@@ -31,7 +31,7 @@ It requires [Menu Theme Framework (MTF)](../documentation/menu-theme-framework/i
 - **Music Widget:** Show an optional Widget on the Main Menu with Previous, Next, Pause and Volume controls
 - **Parallax Slideshow:** View 40+ Background and Character pairs inside cut-out Frames based on the Project Zomboid Map
 - **Slideshow Animation:** Choose Horizontal Slide, Vertical Slide or Fade
-- **Button Layouts:** Select Zomboid, Stacked, Strip, Carousel, Horizontal Cards or Vertical Cards. All six Layouts support Mouse and Controller input. Use the Scroll Wheel to move through Cards and Carousel options
+- **Button Layouts:** Select Zomboid, Raised, Stacked, Strip, Carousel, Horizontal Cards or Vertical Cards. All seven Layouts support Mouse and Controller input. Use the Scroll Wheel to move through Cards and Carousel options
 - **Menu Font:** Choose Barlow, Inter, the classic Zomboid Menu Font or any Font provided by another enabled Menu Theme. If a selected Font does not support the current language, the game default Font is used
 - **Menu Button Visibility:** Hide Main Menu options that are not needed. Exit remains visible
 - **GTA Logo:** Replace the default Main Menu Logo with the optional GTA themed Logo
@@ -76,10 +76,11 @@ Open **Menu Theme Settings** from the button at the bottom-left of the Main Menu
 | Setting | Default | Range | Description |
 |:---|:---|:---|:---|
 | Replace Main Menu Logo | On | On or Off | Replaces the vanilla Main Menu Logo with the GTA Logo |
+| Hide Main Menu Logo | Off | On or Off | Shows no Main Menu Logo. Applies to every Menu Theme |
 | Hide Game Version | On | On or Off | Shows or hides the game version line |
 | Logo Size | 100% | 50 to 100% | Changes the size of the Main Menu Logo |
 | Transition Speed | 100% | 50 to 300% | Changes the speed of the Slideshow transitions and fades |
-| Button Layout | Horizontal Cards | Zomboid, Stacked, Strip, Carousel, Horizontal Cards or Vertical Cards | Changes the position and style of the Main Menu Buttons |
+| Button Layout | Horizontal Cards | Zomboid, Raised, Stacked, Strip, Carousel, Horizontal Cards or Vertical Cards | Changes the position and style of the Main Menu Buttons |
 
 ### Audio Settings
 

@@ -124,7 +124,7 @@ poster=poster.png
 author=MenuThemeAuthor
 icon=icon.png
 require=ObnoxMenuThemeFrameworkB42
-loadAfter=ObnoxMenuThemeFrameworkB42
+loadModAfter=ObnoxMenuThemeFrameworkB42
 versionMin=42.19.0
 modversion=1.0.0
 ```

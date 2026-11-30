@@ -34,14 +34,16 @@ The Workshop item also includes the Menu Theme Template as a separate Mod. It is
 - **Title Menu Hook:** Themes draw before and after the vanilla Menu Buttons
 - **Image and Video Backgrounds:** A Background Slideshow, or custom Video with its own Sound
 - **Button Layouts:** The vanilla list, a Stacked list, a Strip, a Carousel or Horizontal and Vertical Cards
+- **Button Colours:** Themes can set the colour of the Button text and of the hover box
 - **Mouse and Controller Support:** Every Layout works with a Mouse or Controller. X or Square opens Menu Theme Settings
 - **Theme Styling:** Cards, the Strip, Arrows, the Logo and Menu transitions are styled through Style Tables
 - **Music Playback:** A Theme playlist with fade-in, Shuffle, Random - Looped and Track selection
 - **Music Sources:** Play the Theme's own Tracks, the Zomboid Soundtrack, another Theme's Tracks or the Music Packs of New Music, True Moozic, True Music and Maelstrom's Music
 - **Music Widget:** An optional Main Menu control with Previous, Next, Pause and Volume that the Player can drag anywhere
 - **Replacement UI Sounds:** Custom click, hover and launch Sounds with their own volume control
-- **Logo Handling:** The vanilla Logo is hidden and the Theme's Logo shown, with a vanilla-style Logo when a Theme provides none
-- **Settings Window:** Display, UI, Audio and Credits tabs, opened from the Title Menu. The Display tab picks the Theme, Button Layout, Button Font and Logo Size
+- **Logo Handling:** The vanilla Logo is hidden and the Theme's Logo shown, with a vanilla-style Logo when a Theme provides none. Players can also hide the Logo
+- **Settings Window:** Display, UI, Audio and Credits tabs, opened from the Title Menu. The Display tab picks the Theme, Button Layout, Button Font and Logo Size, and can reset the Theme to its defaults
+- **Clickable Credits:** Themes can add links and pictures to the Credits tab
 - **Theme Selection:** Install several Themes and pick the one that runs. Every Theme's Button Fonts are available to all
 - **Menu Theme Template:** A bundled working Theme Mod showing registration, Images, Video, Music, Cards and Settings
 - **Resolution Support:** Theme elements scale to every aspect ratio, resolution and Font Size
@@ -54,13 +56,13 @@ MTF activates when a Theme calls `MenuThemeFramework.registerTheme`. Every insta
 
 MTF wraps the Title Menu's drawing step. A Theme can draw its Background before the vanilla Menu Buttons and draw its overlay after them. MTF manages the chosen Button Layout, Music, UI Sounds, Logo and Settings window.
 
-Music and Video Sound use the game's shared UI Emitter. Shuffle plays every Track once in a random order. While Theme Music or Video Sound is playing, MTF silences the game's Music and Sound Effects volume. It restores the live values before the game leaves the Title Menu without changing the Player's saved Audio settings.
+Music and Video Sound use the game's shared UI Emitter. Shuffle plays every Track once in a random order. While a Theme is active, MTF silences the game's Sound Effects, and its Music too when the Theme brings Music or Video Sound. It restores the live values before the game leaves the Title Menu without changing the Player's saved Audio settings.
 
 While a Theme is active, MTF switches **Do Video Effects** off on the Title Menu and draws a black layer beneath the Theme to prevent the vanilla Menu Video from playing underneath. MTF restores the Player's saved setting before the Options screen, the Select Spawn Location screen and the Game Loading state. If the Player has Do Video Effects turned off, a Theme Video shows its supplied still frame instead.
 
 Background Images scale to cover and centre on the screen. Build 42 gives Lua no access to shader, blur or colour effects. Bake those effects into the Image itself. Themes with custom Bink Video require Build 42.22 or later. Each Video clip uses a separate Sound file because the base game does not play Bink Video audio. Themes can loop one clip or sequence several clips with an optional fade through black.
 
-MTF keeps Settings locally, with a separate `MTF_Settings.txt` file for each Theme under `Zomboid/Lua/MenuThemeFramework/`. Music Volume, Video Sound Volume, UI Sound Volume and the Music Widget's Settings are shared by every Theme in `MTF_Shared.txt`.
+MTF keeps Settings locally, with a separate `MTF_Settings.txt` file for each Theme under `Zomboid/Lua/MenuThemeFramework/`. Music Volume, Video Sound Volume, UI Sound Volume, Hide Main Menu Logo and the Music Widget's Settings are shared by every Theme in `MTF_Shared.txt`.
 
 ## Installation
 
@@ -97,9 +99,12 @@ Open **Menu Theme Settings** with the button at the bottom left of the Title Men
 | Background Images | Slideshow | Slideshow, One Random Image or First Image Only | Choose how the Theme's Background Images show. Appears for Themes using MTF's built-in Slideshow |
 | Theme Settings | Theme-defined | Theme-defined | Change options supplied by the active Theme |
 | Replace Main Menu Logo | On | On or Off | Show the Theme Logo when one is provided |
+| Hide Main Menu Logo | Theme-selected | On or Off | Show no Main Menu Logo. Applies to every Theme |
 | Hide Game Version | On | On or Off | Show or hide the version text on the Title Menu |
 | Logo Size | 100% | Theme-defined, 50 to 150% by default | Change the size of the Main Menu Logo |
 | Transition Speed | 100% | 50 to 300% | Change the speed of MTF's fades and Slideshow transitions. A Theme with nothing to transition between hides it |
+
+**Reset to Theme Defaults**, at the bottom of the tab, takes a second press and returns the active Theme's settings to their defaults.
 
 Slideshow Animation appears when MTF is managing the Theme's Background slideshow. Replace Main Menu Logo appears when the Theme provides a convention Logo.
 An active Theme can override the Framework default for Slideshow Animation.
