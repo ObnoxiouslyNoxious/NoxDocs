@@ -15,7 +15,7 @@ The Theme's name, author and files for the Mods list.
 | **Theme name** | Shown in the game's Mods list and in the Theme's settings window. Required |
 | **Author** | Added to the Credits when automatic credits are on |
 | **Description** | Written into `mod.info` |
-| **Version** | Raise it when publishing an update, for example `1.0.0` then `1.1.0` |
+| **Version** | Raise it when publishing an update, for example `1.0.0` then `1.0.1` |
 | **Poster** | `256x256`. Made from the first Background when empty |
 | **Icon** | Small Mod icon. Made from the first Background when empty |
 
