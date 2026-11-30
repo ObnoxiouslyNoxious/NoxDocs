@@ -26,7 +26,7 @@ The Workshop item also includes the Menu Theme Template as a separate Mod. It is
 ## Gallery
 
 <div class="gallery-grid" markdown>
-![Menu Theme Framework screenshot 1](../assets/img/mods/steam/menu-theme-framework/1.jpg) ![Menu Theme Framework screenshot 2](../assets/img/mods/steam/menu-theme-framework/2.jpg) ![Menu Theme Framework screenshot 3](../assets/img/mods/steam/menu-theme-framework/3.jpg)
+![Menu Theme Framework screenshot 1](../assets/img/mods/steam/menu-theme-framework/1.jpg) ![Menu Theme Framework screenshot 2](../assets/img/mods/steam/menu-theme-framework/2.jpg) ![Menu Theme Framework screenshot 3](../assets/img/mods/steam/menu-theme-framework/3.jpg) ![Menu Theme Framework screenshot 4](../assets/img/mods/steam/menu-theme-framework/4.jpg)
 </div>
 
 ## Features
