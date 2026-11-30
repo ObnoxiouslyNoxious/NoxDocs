@@ -133,6 +133,7 @@ Music Volume, Video Sound Volume and UI Sound Volume start at the Framework defa
 
 - [GTA Menu Theme](gta-menu-theme.md): Uses MTF to provide its GTA-inspired Main Menu Theme
 - [RDR Menu Theme](rdr-menu-theme.md): Uses MTF to provide its Red Dead Redemption Main Menu Theme
+- [Last of Us Menu Theme](last-of-us-menu-theme.md): Uses MTF to provide its The Last of Us Main Menu Theme
 - **New Music, True Moozic, True Music and Maelstrom's Music:** Their Music Packs appear in the Music Source setting and play on the Title Menu. Maelstrom's Music needs a game relaunch after its Pack is first enabled
 
 ## Compatibility
@@ -158,7 +159,7 @@ Only one Theme runs at a time. The Theme dropdown in the Menu Theme Settings win
 ## FAQ / Troubleshooting
 
 !!! question "Why Does the Main Menu Look Unchanged?"
-    MTF is a Framework, not a Theme. Enable a Theme Mod that requires MTF, such as GTA Menu Theme or RDR Menu Theme.
+    MTF is a Framework, not a Theme. Enable a Theme Mod that requires MTF, such as GTA Menu Theme, RDR Menu Theme or Last of Us Menu Theme.
 
 !!! question "What Happens When More Than One Theme Is Installed?"
     Every installed Theme registers. The Player picks the one that controls the Title Menu from the **Theme** dropdown on the **Display** tab in Menu Theme Settings, then accepts. The game reloads Lua. Until the Player picks, the first Theme to register runs.

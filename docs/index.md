@@ -101,13 +101,19 @@ Mod Information including Overview, Features, Mechanics, Settings, Compatibility
     **[GTA Menu Theme](mods/gta-menu-theme.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
 
-    A Grand Theft Auto inspired Main Menu Theme with Menu Music, a layered Map-framed Parallax Slideshow, five Button Layouts and an optional GTA Logo. Requires Menu Theme Framework.
+    A Grand Theft Auto inspired Main Menu Theme with Menu Music, a layered Map-framed Parallax Slideshow, seven Button Layouts and an optional GTA Logo. Requires Menu Theme Framework.
 
 -   ![RDR Menu Theme](assets/img/mods/steam/rdr-menu-theme/preview.gif){ .card-thumb }
     **[RDR Menu Theme](mods/rdr-menu-theme.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
 
     A Red Dead Redemption inspired Main Menu Theme with Menu Music, looping Knox Country Videos, four Button Layouts and two Sub-Themes. Requires Menu Theme Framework.
+
+-   ![Last of Us Menu Theme](assets/img/mods/steam/last-of-us-menu-theme/preview.gif){ .card-thumb }
+    **[Last of Us Menu Theme](mods/last-of-us-menu-theme.md)**
+    <span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+
+    A The Last of Us inspired Main Menu Theme with Menu Music, four looping Videos, seven Button Layouts and three Sub-Themes. Requires Menu Theme Framework.
 
 -   ![Skill Master](assets/img/mods/steam/skill-master/preview.gif){ .card-thumb }
     **[Skill Master](mods/skill-master.md)**
