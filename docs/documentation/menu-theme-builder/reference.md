@@ -97,16 +97,26 @@ The Layouts offered to the player. With two or more, the player gets a **Button 
 | Layout | Look |
 |:---|:---|
 | **Zomboid (vanilla list)** | The game's own Button list |
+| **Raised** | The game's list moved up to the middle of the screen. It stays below the logo |
 | **Stacked** | The Buttons stacked in a column |
 | **Strip** | One row of Buttons in a bar along the bottom |
 | **Carousel** | One Button at a time with arrows |
 | **Horizontal Cards** | Every Button is a Card in a row |
 | **Vertical Cards** | Every Button is a Card in a column |
 
+Two settings go with them.
+
+| Field | Notes |
+|:---|:---|
+| **Bar behind the Carousel** | Draws the Strip bar art behind the Carousel, or a plain black bar without it |
+| **Stacked Horizontal Button Offset** | Moves the Stacked Buttons left or right, in pixels at `1080p` |
+
 ### Logo
 
 | Field | Notes |
 |:---|:---|
+| **Hide the main menu logo** | The Theme starts with no logo. Players can still turn it on in Menu Theme Settings |
+| **Logo Stroke** | An outline around the logo, in a colour of your choice. **Logo Stroke thickness** is 1 to 10 pixels at `1080p` |
 | **Main menu logo** | Transparent PNG, `697x450` |
 | **Alternative logo** | Adds a **Logo** choice to the Theme's settings window |
 | **Size** | `100` % is the picture's own size. Needs a logo |
@@ -131,12 +141,30 @@ How a Button looks under the mouse in the **Zomboid (vanilla list)** Layout.
 - **Inverted Hover:** A white block with dark text.
 - **Caption bar:** The painted bar from the Cards tab. **Colour the highlight** tints it. Without Caption art, the Builder makes a plain white bar to tint.
 
+### Button Text Colour
+
+| Field | Notes |
+|:---|:---|
+| **Colour the button text** | The text of the menu Buttons in every Layout |
+| **Colour the text on the Inverted Hover box** | What the text turns on that box, including on the Strip and Carousel. Black when off |
+
+Dark text can be unreadable on the Strip and Carousel, whose plain bar is black. The Builder [warns](troubleshooting.md#warnings) when that is likely.
+
+### Hover Box
+
+The box behind the Button under the mouse: Inverted Hover in the Zomboid list, and always on the Strip and Carousel.
+
+| Field | Notes |
+|:---|:---|
+| **Colour the hover box** | White when off. On a dark or faint box the text keeps its colour |
+| **Hover box opacity** | 0 to 100 % |
+
 ### Button Art
 
 | Field | Size |
 |:---|:---|
 | **Settings button icon** | `240x240`. MTF has its own when empty |
-| **Strip bar art** | `1920x128`. Used by Strip and Carousel |
+| **Strip bar art** | `1920x128`. Used by Strip, and by Carousel when its bar is on |
 | **Horizontal arrow** | `128x128`, facing left |
 | **Vertical arrow** | `256x64`, facing up |
 
@@ -152,6 +180,7 @@ Used by the two Card Layouts, where every Main Menu Button becomes a Card with a
 | **Name bar art** | `1024x128`, white art. Without it the bar is plain black, or the chosen colour when **Colour the bar** is on |
 | **Colour the bar** | Tints the bar. A white bar is made when no art is given to carry the colour |
 | **A different picture for each button** | One optional picture per Main Menu Button |
+| **Colour the outline of the selected card** | White when off. The border of the other Cards is not changed |
 
 ---
 
@@ -182,12 +211,18 @@ The text of the Theme's Credits tab, shown in Menu Theme Settings. Each line has
 | **Auto generate for Fonts** | Appears when a Fonts role exists. Adds the Font names |
 | **About this mod** | A short text shown at the very bottom of the Credits tab |
 
+### Links
+
+A clickable link or picture under a Credits heading, opened in the Steam overlay. Players can open them with a mouse or controller.
+
+Each link has a **Role** (the heading it sits under), **Text**, an address and an optional picture. The address must start with `https://`.
+
 **How it will look in the game** shows the whole tab in order.
 
 1. The Theme's credits.
 2. `Menu Theme Builder:` with its authors, which every built Theme carries.
 3. The Framework's own `Menu Theme Framework:` line.
 4. The About text, when there is one.
-5. `Built with Menu Theme Builder (Version X.X.X)`.
+5. `Built with Menu Theme Builder (Version X.X.X)`, a link to the Builder.
 
 ---

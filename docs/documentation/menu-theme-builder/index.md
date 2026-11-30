@@ -60,6 +60,8 @@ A built .zip holds one folder named after the Theme ID. Inside it:
 | `preview.png` | The Workshop preview, made from the Theme's first Background |
 | `ThemeProject.json` | The Builder's project file, used to reopen the Theme later |
 
+Themes built with the current Builder expect Menu Theme Framework 1.0.3 or newer.
+
 Images, Music, Video, Fonts and Card Graphics are copied into the folders [MTF expects](../menu-theme-framework/getting-started.md#the-file-tree). The generated files carry a header saying they were made by MTB. Editing them by hand is possible, but rebuilding the Theme from the project file replaces those edits.
 
 ---

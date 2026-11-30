@@ -19,6 +19,7 @@ Messages from the Builder come first, then symptoms in the game. Errors stop a b
 | `Video clip N has no .bik file.` | Add the Bink Video to that clip, or remove the clip |
 | `Video clip N: the sound must be .ogg.` | Convert the clip's sound to Ogg Vorbis |
 | `Font N has no file.` | Add a Font file to that entry, or remove the entry |
+| `Credits link N: the address must start with https:// and have no spaces or quotes.` | Correct the address of that link |
 
 ---
 
@@ -29,6 +30,7 @@ Messages from the Builder come first, then symptoms in the game. Errors stop a b
 | `<file> is WxH; 1920x1080 or larger is recommended.` | A Background below `1920x1080` looks soft on large screens |
 | `Track '<title>' has no length; MTF needs the real length to advance to the next track.` | The Ogg length could not be read. The playlist may stop after that Track. Re-export the file |
 | `Video clip N: '<mode>' mode needs the clip length (ms).` | Order and Shuffle need each clip's length to chain the clips. Fill in **Clip length** |
+| `Dark button text may be unreadable on the <Layout> Layout: the bar or picture behind it can be dark. ...` | Add light **Strip bar art** (for the Carousel, also turn its bar on), or pick a lighter text colour |
 | `The default layout is not among the enabled layouts; the first enabled one will be used.` | Tick the Layout, or choose another as **Layout shown first** |
 | `Drift moves the Image N px, so a strip of the screen can show at its edge. Set Image scale to at least M%.` | Raise **Image scale** in Backgrounds to the stated value, or lower the Drift distance |
 
