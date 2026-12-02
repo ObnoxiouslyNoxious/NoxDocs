@@ -120,4 +120,6 @@ nav:
               - Troubleshooting: documentation/menu-theme-builder/troubleshooting.md
           - "Project Calcoid": documentation/tools/project-calcoid.md
           - "PZ Log Viewer": documentation/tools/pz-log-viewer.md
+  - Guides:
+      - "Mod ID Change (42.23)": guides/mod-id-change.md
   - Credits: credits.md
