@@ -19,6 +19,12 @@ Documentation is split into three Categories:
 
 <div class="grid cards" markdown>
 
+-   ![Nox Core](../assets/img/cards/nox-core.png){ .card-thumb }
+    **[Nox Core](nox-core.md)**
+    <span class="pz-tag">B42</span><span class="pz-tag">Framework</span>
+
+    A Framework holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
+
 -   ![Menu Theme Framework](../assets/img/cards/menu-theme-framework.png){ .card-thumb }
     **[Menu Theme Framework](menu-theme-framework/index.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">Framework</span>

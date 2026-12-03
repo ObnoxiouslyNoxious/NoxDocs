@@ -94,9 +94,11 @@ nav:
       - "GNC Starting Clothes": mods/gnc-starting-clothes.md
       - "AEBS Imperial & Metric Display": mods/aebs-converter.md
       - "Menu Theme Framework": mods/menu-theme-framework.md
+      - "Nox Core": mods/nox-core.md
   - Documentation:
       - Overview: documentation/index.md
       - Framework:
+          - "Nox Core": documentation/nox-core.md
           - "Menu Theme Framework":
               - Introduction: documentation/menu-theme-framework/index.md
               - Getting Started: documentation/menu-theme-framework/getting-started.md
@@ -121,5 +123,5 @@ nav:
           - "Project Calcoid": documentation/tools/project-calcoid.md
           - "PZ Log Viewer": documentation/tools/pz-log-viewer.md
   - Guides:
-      - "Mod ID Change (42.23)": guides/mod-id-change.md
+      - "42.23 Changes": guides/nox-core.md
   - Credits: credits.md

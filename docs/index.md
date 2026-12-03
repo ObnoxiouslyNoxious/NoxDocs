@@ -139,6 +139,12 @@ Mod Information including Overview, Features, Mechanics, Settings, Compatibility
 
     A Lua-only Framework that hosts Main Menu Themes with custom Images, Video and Audio.
 
+-   ![Nox Core](assets/img/mods/steam/nox-core/preview.jpg){ .card-thumb }
+    **[Nox Core](mods/nox-core.md)**
+    <span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
+
+    A Framework holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
+
 </div>
 
 <div class="section-banner" markdown>
@@ -152,6 +158,12 @@ Documentation for Framework Mods, API References for Mods exposing a public API 
 ## Framework
 
 <div class="grid cards" markdown>
+
+-   ![Nox Core](assets/img/cards/nox-core.png){ .card-thumb }
+    **[Nox Core](documentation/nox-core.md)**
+    <span class="pz-tag">B42</span><span class="pz-tag">Framework</span>
+
+    A Framework holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
 
 -   ![Menu Theme Framework](assets/img/cards/menu-theme-framework.png){ .card-thumb }
     **[Menu Theme Framework](documentation/menu-theme-framework/index.md)**
