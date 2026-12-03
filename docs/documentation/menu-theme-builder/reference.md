@@ -58,7 +58,8 @@ The Menu Music. Only Ogg (`.ogg`) files are accepted. The length is read from ea
 | Field | Notes |
 |:---|:---|
 | **Title** | Shown to the player. Made from the file name |
-| **Play ONE track per menu visit and repeat it** | Turns off the playlist |
+| **Play ONE track per menu visit and repeat it** | Turns off the playlist. Unavailable while Sequential playback is selected to start or always on |
+| **Sequential playback** | Plays the Tracks in the order listed. **Not offered**, **Players can choose it**, **Selected to start (players can change it)** or **Always (players cannot change it)** |
 | **Starting volume** | The volume players start with. They can change it in the Theme's settings window |
 
 A Track whose length cannot be read triggers a warning.
@@ -180,7 +181,8 @@ Used by the two Card Layouts, where every Main Menu Button becomes a Card with a
 | **Name bar art** | `1024x128`, white art. Without it the bar is plain black, or the chosen colour when **Colour the bar** is on |
 | **Colour the bar** | Tints the bar. A white bar is made when no art is given to carry the colour |
 | **A different picture for each button** | One optional picture per Main Menu Button |
-| **Colour the outline of the selected card** | White when off. The border of the other Cards is not changed |
+| **Card Hover Colour** | Colours the outline drawn round the hovered Card. White when off. The border of the Cards is not changed |
+| **Colour the card border** | Colours the border round every Card. Black when off |
 
 ---
 

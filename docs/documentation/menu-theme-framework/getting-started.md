@@ -124,10 +124,14 @@ poster=poster.png
 author=MenuThemeAuthor
 icon=icon.png
 require=ObnoxMenuThemeFrameworkB42
-loadModAfter=ObnoxMenuThemeFrameworkB42
 versionMin=42.19.0
 modversion=1.0.0
 ```
+
+`require` makes the game load MTF before the Theme. No `loadModAfter` line is needed.
+
+!!! info "Nox Core"
+    From MTF 1.0.4, MTF requires [Nox Core](../nox-core.md) and includes it. **A Menu Theme does not add Nox Core to its own `require` line.** Requiring MTF is enough. Existing Themes need no changes.
 
 ---
 

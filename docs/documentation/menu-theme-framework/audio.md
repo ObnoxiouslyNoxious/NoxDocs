@@ -140,7 +140,7 @@ GMT_Config.MAIN_MENU_MUSIC_TRACK_LENGTHS_MS = {
 ```
 
 
-RDR Menu Theme writes its 28 Tracks out directly in the same table form, each with the kind `"ambient"`. The RDR1 Tracks also carry a `gain`. Their names start with `RDR1 - ` or `RDR2 - `, which `musicAlbums` turns into two Albums. The Theme also sets `musicRepeatOne` (see [Track Kinds and Repeat One](#track-kinds-and-repeat-one)). Most of the list is left out below:
+RDR Menu Theme writes its 28 Tracks out directly in the same table form, each with the kind `"ambient"`. The RDR1 Tracks also carry a `gain`. Their names start with `RDR1 - ` or `RDR2 - `, which `musicAlbums` turns into two Albums. The Theme also sets `musicRepeatOne` (see [Track Kinds, Repeat One and Sequential](#track-kinds-repeat-one-and-sequential)). Most of the list is left out below:
 
 From `RMT_Theme.lua`:
 
@@ -157,16 +157,34 @@ From `RMT_Theme.lua`:
 	},
 ```
 
-### Track Kinds and Repeat One
+### Track Kinds, Repeat One and Sequential
 
-Two optional `registerTheme` fields change how the playlist runs:
+Three optional `registerTheme` fields change how the playlist runs:
 
 | Field | Usage |
 |:---|:---|
 | `musicKindSetting` | The `key` of one of the Theme's own `choice` Settings. When the Player's choice equals a Track's `kind`, Random mode plays only Tracks of that kind. Any other value (such as `"both"`) plays them all. Changing the Setting starts a fresh shuffle |
 | `musicRepeatOne` | `true` makes **Random - Looped** this Theme's default Music Track. One Track is picked each time the Main Menu is entered (at launch, or back from a game) and repeats until the Main Menu is left. Without it, the default is **Shuffle**. The Player can pick either in the Audio tab. This field only chooses which one a new Player starts on |
+| `musicSequential` | Offers or forces **Sequential**, which plays the Tracks in the order they are listed ([Sequential](#sequential-musicsequential)). Added in MTF 1.0.4 |
 
 Menu Theme Template's `MTT_Theme.lua` shows `musicKindSetting` in use.
+
+### Sequential (`musicSequential`)
+
+**Sequential** plays the Theme's Tracks in the order of the `music` list (1, 2, 3 and back to 1). **Next** and **Previous** on the Music Widget follow the same order. Picking Sequential and pressing **Accept** starts from the first Track. After that, MTF remembers the Track Sequential was last on for each Theme: the next visit or game session starts that Track again from its beginning. The position inside a Track is not saved.
+
+| Value | The Music Track row |
+|:---|:---|
+| Left out | Sequential is not listed |
+| `true` | Sequential is listed beside Shuffle, Random - Looped and each Track. The Player can switch to it and away from it |
+| `"default"` | The same as `true`, with Sequential listed first and selected until the Player picks something else |
+| `"force"` | Sequential is the only choice. This suits a radio or a tape deck |
+
+```lua
+musicSequential = "default",
+```
+
+Every value applies only while the Theme's own Music is the Music Source. Other Sources play as usual. With `musicAlbums` or `musicKindSetting`, the order is followed within the chosen Album or kind. Do not combine `"default"` or `"force"` with `musicRepeatOne`, as Sequential takes its place.
 
 ### Albums (`musicAlbums`)
 
@@ -202,7 +220,7 @@ Every Theme gets a **Music Source** row in the Audio tab, where the Player decid
 | **Another Theme** | The Tracks of any other enabled Theme, for example GTA Menu Theme's Tracks on RDR Menu Theme |
 | **Add-on packs** | The Music of New Music, True Moozic, True Music or Maelstrom's Music, once the pack and the Frameworks it requires are enabled |
 
-The **Music Track** row lists **Shuffle**, which plays every Track in the Source once in a shuffled order, then **Random - Looped**, which picks one Track for each visit to the Main Menu and repeats it, then each Track on its own. A Track picked on its own loops. Packs with several stations or Albums add a **Music Album** row.
+The **Music Track** row lists **Shuffle**, which plays every Track in the Source once in a shuffled order, then **Random - Looped**, which picks one Track for each visit to the Main Menu and repeats it, then **Sequential** when the Theme offers it ([Sequential](#sequential-musicsequential)), then each Track on its own. A Track picked on its own loops. Packs with several stations or Albums add a **Music Album** row.
 
 A change to the Music Source waits for **Accept** in Menu Theme Settings. A hint beside the button says so.
 

@@ -64,9 +64,18 @@ local style = ctx.settings.get("Style")            -- "soft" or "hard"
 local seconds = ctx.settings.getNumber("Speed")    -- 10..60
 ```
 
-Settings are saved per Theme in `Zomboid/Lua/MenuThemeFramework/<settingsFolder>/MTF_Settings.txt` (the folder defaults to the Theme's `id`) under `<id>.<key>`. Reading is cheap. There is no need to cache a value.
+Settings are saved per Theme in `<settingsFolder>/MTF_Settings.txt` (the folder defaults to the Theme's `id`) under `<id>.<key>`. Reading is cheap. There is no need to cache a value.
 
-Music Volume, Video Sound Volume, UI Sound Volume and the Music Widget's Settings are not per Theme. Every Theme shares them, saved in `Zomboid/Lua/MenuThemeFramework/MTF_Shared.txt`.
+Music Volume, Video Sound Volume, UI Sound Volume and the Music Widget's Settings are not per Theme. Every Theme shares them, saved in `MTF_Shared.txt`.
+
+### Where Settings are Saved
+
+| Game Build | Folder |
+|:---|:---|
+| Before 42.23 | `Zomboid/Lua/MenuThemeFramework/` |
+| 42.23 onwards | `Zomboid/mod_storage/obnoxmenuthemeframeworkb42/` |
+
+From MTF 1.0.4, Settings saved before 42.23 carry over. Themes need no changes, as MTF handles the files.
 
 Outside a callback (where there is no `ctx`), read through the store directly with the full key:
 
@@ -104,7 +113,7 @@ The Settings Button at the bottom left of the Main Menu opens the window. It has
 | Tab | Contents |
 |:---|:---|
 | **DISPLAY** | The Theme's Settings and MTF's own display rows (below) |
-| **AUDIO** | Music Source, Music Album (when the Source has Albums), Music Track (Shuffle, Random - Looped or one forced Track), Music Widget, Music Volume, Video Sound Volume (when the Theme has a Video clip with a Sound), the Theme's own Audio Settings and UI Sound Volume. Music Volume is left out while the Zomboid Soundtrack's **Menu Music** plays |
+| **AUDIO** | Music Source, Music Album (when the Source has Albums), Music Track (Shuffle, Random - Looped, Sequential when the Theme offers it, or one forced Track), Music Widget, Music Volume, Video Sound Volume (when the Theme has a Video clip with a Sound), the Theme's own Audio Settings and UI Sound Volume. Music Volume is left out while the Zomboid Soundtrack's **Menu Music** plays |
 | **UI** | Show/Hide Menu Buttons, letting the Player hide any title-menu Button except Exit in every Layout |
 | **CREDITS** | The Theme's `credits`, MTF's own entry, then the Theme's `creditsFooter` |
 

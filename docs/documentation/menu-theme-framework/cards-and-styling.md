@@ -121,6 +121,7 @@ Sizes and shapes. Used by the `cards` Layouts only.
 | `cards.look.captionTint` | table | `{ r = 1, g = 1, b = 1 }` | Multiplied into the painted caption art (a white Graphic tinted black gives a black bar) |
 | `cards.look.captionOverhang` | number | `0` | Horizontal Cards: design pixels a selected Card's painted caption bar reaches past the Card on each side |
 | `cards.look.captionUnderBorder` | boolean | `false` | Horizontal Cards: draw the Card's black border over a selected Card's caption bar, so the bar sits inside it |
+| `cards.look.borderColor` | table | `{ r = 0, g = 0, b = 0 }` | The colour of the Card's own border, each part 0 to 1. The Card Hover Colour (`cards.look.outline.color`) only colours the outline of the hovered Card |
 | `cards.look.backing` | boolean | `true` | The black rectangle behind a Card. `false` suits Card art with transparent edges |
 | `cards.look.restTextGrey` | number | `1` | Vertical Cards: the caption text of an unselected Card (0 = black, 1 = white). It turns white as the Card is selected |
 | `cards.look.captionSlant` | number | `0` | Vertical Cards: pixels the end of the caption bar leans per row (0 = square) |
@@ -130,7 +131,7 @@ Sizes and shapes. Used by the `cards` Layouts only.
 | `cards.look.outline.inMs` | number | `0` | Outline fade-in (0 = at once) |
 | `cards.look.outline.outMs` | number | `0` | Outline fade-out when the Card starts to shrink (0 = at once) |
 | `cards.look.outline.thickness` | number | `3` | Outline thickness in design pixels. `outline = false` removes the outline |
-| `cards.look.outline.color` | table | `{ r = 1, g = 1, b = 1 }` | Outline colour, each part 0 to 1 |
+| `cards.look.outline.color` | table | `{ r = 1, g = 1, b = 1 }` | The Card Hover Colour: the colour of the outline drawn round the hovered Card, each part 0 to 1 |
 
 Sub-tables that can be given instead of `true`:
 

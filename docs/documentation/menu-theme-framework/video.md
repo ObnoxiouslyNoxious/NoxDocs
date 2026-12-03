@@ -14,7 +14,7 @@ From Build 42.22 onwards, a Mod can ship its own Videos in `media/videos/`. MTF 
 | Format | A **Bink** Video (`.bik`, not `.bk2`) |
 | Location | The Mod's own `media/videos/` folder, the file name **with its `.bik` extension**, no sub-folders |
 | Fallback | `media/videos/<filename>.png`. Example: for `emt_loop.bik` the Image is `emt_loop.bik.png`. A still Image shown whenever the Video cannot play |
-| Player Setting | **Video Effects** on. With it off, the fallback Image is drawn |
+| Player Setting | Before Build 42.23: **Video Effects** on. With it off, the fallback Image is drawn. Build 42.23 removed the option |
 
 The Video Effects requirement means the Player's own setting. MTF switches Video Effects off for the vanilla Main Menu Video (see [Zomboid's Menu Video](#zomboids-menu-video)), but that does not count, as the Theme's Video still plays. MTF only does this to avoid decoding two Videos at once.
 
@@ -216,6 +216,9 @@ The Audio tab shows **Video Sound Volume** when a clip has a `sound`. Two `regis
 
 ## Zomboid's Menu Video
 
+!!! note "Build 42.23 onwards"
+    Build 42.23 removed the **Video Effects** option. MTF has nothing to switch there, a Theme's own Video always plays and `disableVideoEffects` has no effect. The rest of this section applies to earlier Builds.
+
 The Main Menu has its own background Video that the game plays under every Theme. **By default MTF stops it.** On the Title Menu it switches the game's **Video Effects** option off (this exposes the base game's Image Background) and draws a black layer where the vanilla Background was. Nothing of it shows under the Theme. MTF puts the Player's own value back before the Options screen, before any game starts and whenever the Main Menu is handed back to the Player. The Player's value is saved to a file, which stops a crash leaving the option switched off.
 
 A Theme's own Video is not affected, as `ctx.video.draw` and `ctx.video.play` follow the Player's own Video Effects setting. The clip plays whenever the Player has it on.
@@ -283,7 +286,7 @@ end
 ## Tips
 
 !!! note "Tips"
-    - Always ship the fallback `.png` (a good first frame). It is what Players on older builds, or with Video Effects off, will see.
+    - Always ship the fallback `.png` (a good first frame). It is what Players on older builds, or with Video Effects off before Build 42.23, will see.
     - Keep the Video short and loopable. Large Videos cost memory and disk.
     - Test with Video Effects both on and off. Test on a build older than 42.22 too if the Theme supports it.
 

@@ -33,8 +33,9 @@ Returns `true` once the Theme is registered and `false` if the table is invalid.
 | `credits`, `creditsFooter` | list | no | [Settings and Translations](settings-and-translations.md#credits) |
 | `backgrounds` | list of paths | no | [Graphics](images.md) |
 | `music` | list | no | [Audio](audio.md#music) |
-| `musicKindSetting` | string (a Setting `key`) | no | [Audio](audio.md#track-kinds-and-repeat-one) |
-| `musicRepeatOne` | boolean | no | [Audio](audio.md#track-kinds-and-repeat-one) |
+| `musicKindSetting` | string (a Setting `key`) | no | [Audio](audio.md#track-kinds-repeat-one-and-sequential) |
+| `musicRepeatOne` | boolean | no | [Audio](audio.md#track-kinds-repeat-one-and-sequential) |
+| `musicSequential` | `true`, `"default"` or `"force"` | no | [Audio](audio.md#sequential-musicsequential) |
 | `musicAlbums` | list of strings | no | [Audio](audio.md#albums-musicalbums) |
 | `musicSilentKinds` | list of strings | no | [Audio](audio.md#silent-kinds-musicsilentkinds) |
 | `musicWidget` | `false` or `{ place }` | no | [Audio](audio.md#music-widget) |
@@ -74,6 +75,7 @@ MenuThemeFramework.registerTheme({
     musicSilentKinds = { "none" },
     musicAlbums = { "EMT1", "EMT2" },
     musicRepeatOne = false,
+    musicSequential = nil,                   -- true, "default" or "force"
     musicWidget = nil,                       -- false removes it, or { place = function(ctx, w, h) end }
     video = { mode = "random", fadeMs = 0, clips = { } },
 
@@ -126,7 +128,7 @@ The Menu Theme Settings window title, shown upper case. Plain text or a translat
 | Field | Meaning |
 |:---|:---|
 | `assetPrefix` | The prefix of the Theme's convention art files (`EMT_Menu_Logo.png` and so on). Default: the Theme's `id`. A short, unique prefix reduces the risk of two Themes colliding on a file name |
-| `settingsFolder` | The folder, inside `Zomboid/Lua/MenuThemeFramework`, that holds this Theme's own saved files (Settings, Music resume point, Video state, boot marker). Default: the Theme's `id` |
+| `settingsFolder` | The folder that holds this Theme's own saved files (Settings, Music resume point, Video state, boot marker). Default: the Theme's `id`. See [Where Settings are Saved](settings-and-translations.md#where-settings-are-saved) |
 | `modId` | The id in the Theme's `mod.info`. The Menu Theme Settings window shows the Mod's icon under its title |
 
 ### `menu`
@@ -135,7 +137,7 @@ The Menu Theme Settings window title, shown upper case. Plain text or a translat
 |:---|:---|
 | `holdUntilReady` | Hide the vanilla Buttons and the Theme's Logo until the Theme releases them ([Buttons and Layouts](buttons-and-layouts.md#holding-the-menu-for-an-intro)) |
 | `holdMusic` | Do not start the first Track until `ctx.music.start()` ([Audio](audio.md#setting-a-music-delay-holdmusic)) |
-| `disableVideoEffects` | `false` keeps the vanilla Main Menu Video and its layers visible. By default MTF stops the vanilla Main Menu Video for every Theme ([Video](video.md#zomboids-menu-video)) |
+| `disableVideoEffects` | `false` keeps the vanilla Main Menu Video and its layers visible. By default MTF stops the vanilla Main Menu Video for every Theme ([Video](video.md#zomboids-menu-video)). No effect from Build 42.23 |
 | `fonts` | The Theme's Button Fonts: a list of `{ id, name, fnt }` ([Buttons and Layouts](buttons-and-layouts.md#the-button-font)) |
 | `defaultFont` | The `id` of the font used until the Player chooses. Default: the first font |
 | `fontSetting` | The `key` of an older Setting whose saved font `id` (or `"vanilla"`) is still honoured |
