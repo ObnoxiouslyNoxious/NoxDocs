@@ -139,7 +139,7 @@ Mod Information including Overview, Features, Mechanics, Settings, Compatibility
 
     A Lua-only Framework that hosts Main Menu Themes with custom Images, Video and Audio.
 
--   ![Nox Core](assets/img/mods/steam/nox-core/preview.jpg){ .card-thumb }
+-   ![Nox Core](assets/img/mods/steam/nox-core/preview.gif){ .card-thumb }
     **[Nox Core](mods/nox-core.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
 

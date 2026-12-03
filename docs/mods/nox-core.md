@@ -2,7 +2,7 @@
 
 <div class="mod-hero" markdown>
 
-![Nox Core preview](../assets/img/mods/steam/nox-core/preview.jpg){ .mod-icon }
+![Nox Core preview](../assets/img/mods/steam/nox-core/preview.gif){ .mod-icon }
 
 [:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3850039665){ .md-button .md-button--primary target="_blank" }
 
