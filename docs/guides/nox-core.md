@@ -54,13 +54,13 @@ Nox Core is currently included inside Mods **and** uploaded as its own Workshop 
 
 !!! question "Why didn't you build this Core Mod earlier?"
 
-    Because I didn't need to. The previous methods allowed me to do everything I needed. Doing it without a Core Mod was more work for me, but less work for Users, with nothing extra to subscribe to. From 42.23 onwards that is no longer the case, and a Core Mod is now a necessity.
+    Because I didn't need to. The previous methods allowed me to do everything I needed. Doing it without a Core Mod was more work for me, but less work for Users, with nothing extra to subscribe to. From 42.23 onwards that is no longer the case. A Core Mod is now a necessity.
 
 !!! question "Why not only a standalone upload? Why include it also in your Mods?"
 
-    One of my core goals in Mod Development is not to cause regressions/break saves. Shipping Nox Core both inside Mods and on its own offers the least path to regression. When I update one of my Mods to require Nox Core, it comes included, so your Save or Server keeps working without any action from the User.
+    One of my core goals in Mod Development is not to cause regressions/break saves. Shipping Nox Core both inside Mods and on its own offers the least path to regression. When I update one of my Mods to require Nox Core, it comes included, keeping your Save or Server working without any action from the User.
     
-    Updated Mods need Nox Core to load. Steam only offers a required item when subscribing, and it can be skipped. Existing subscribers are not asked to download it and a server only downloads what is listed in `WorkshopItems=`. If Nox Core only existed on its own, an update to an existing Mod that adds Nox Core as a requirement could leave Saves and Servers without the Mod until someone added it by hand.
+    Updated Mods need Nox Core to load. Steam only offers a required item as an optional opt-in when subscribing, allowing Users to skip subscribing to it. Existing subscribers are not asked to download it and a server only downloads what is listed in `WorkshopItems=`. If Nox Core only existed on its own, an update to an existing Mod that adds Nox Core as a requirement could leave Saves and Servers without the Mod until someone added it by hand.
 
     The standalone Workshop item is the permanent home of Nox Core. The included copies are temporary and will be removed on or after **31st March 2027**. Once they are removed, there is one copy for me to maintain and no older copy inside another Mod can be loaded in its place.
 
