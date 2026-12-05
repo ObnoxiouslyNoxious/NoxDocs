@@ -143,7 +143,7 @@ Mod Information including Overview, Features, Mechanics, Settings, Compatibility
     **[Nox Core](mods/nox-core.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
 
-    A Framework holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
+    A Framework utility holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
 
 </div>
 
@@ -163,7 +163,7 @@ Documentation for Framework Mods, API References for Mods exposing a public API 
     **[Nox Core](documentation/nox-core.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">Framework</span>
 
-    A Framework holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
+    A Framework utility holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
 
 -   ![Menu Theme Framework](assets/img/cards/menu-theme-framework.png){ .card-thumb }
     **[Menu Theme Framework](documentation/menu-theme-framework/index.md)**
@@ -205,18 +205,18 @@ Documentation for Framework Mods, API References for Mods exposing a public API 
     **[Menu Theme Builder](documentation/menu-theme-builder/index.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">Tool</span>
 
-    Builds a complete Main Menu Theme for Menu Theme Framework from a set of forms, in the browser. No Lua to write.
+    Tool to build a complete Main Menu Theme for Menu Theme Framework from a set of forms, in the browser. No Lua to write.
 
 -   ![Project Calcoid](assets/img/cards/project-calcoid.png){ .card-thumb }
     **[Project Calcoid](documentation/tools/project-calcoid.md)**
     <span class="pz-tag">Tool</span>
 
-    Converts Project Zomboid tile coordinates between absolute coordinates and WorldX, WorldY, PosX and PosY.
+    Tool to convert Project Zomboid tile coordinates between absolute coordinates and WorldX, WorldY, PosX and PosY.
 
 -   ![PZ Log Viewer](assets/img/cards/pz-log-viewer.png){ .card-thumb }
     **[PZ Log Viewer](documentation/tools/pz-log-viewer.md)**
     <span class="pz-tag">Tool</span>
 
-    Shows the client and server logs side by side, with errors, warnings and stack traces highlighted. Runs in the browser and reads the logs locally.
+    Tool to display the current client and server logs side by side, with errors, warnings and stack traces highlighted. Runs in the browser and reads the logs locally.
 
 </div>
