@@ -98,7 +98,6 @@ versionMin=42.23.0
 Findings from testing:
 
 - The game reads one version folder together with `common/`. A version folder does not inherit from another version folder.
-- Another Mod that still uses the old ID, such as a helper Mod or a spare copy, takes priority for that ID. While one is installed, saves and settings do not move to the new ID.
 - Missing `media/AnimSets` or `media/actiongroups` folders logged errors. In Nox's Mods each version folder and `common/` has both, each holding a small placeholder file.
 
 ## What You Need to Do
