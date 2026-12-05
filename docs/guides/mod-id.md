@@ -1,6 +1,6 @@
 # Mod ID Changes
 
-Some of Nox's Mods have a new Mod ID for 42.23. This page covers what changed for Mod IDs, which Mods are affected, how the change works and what Players, Server Owners or Modders need to do.
+Some Mods have a new Mod ID for 42.23. This page covers what changed for Mod IDs, which Mods are affected, how the change works and what Players, Server Owners or Modders need to do.
 
 **Builds 42.19 to 42.22** keep using the old Mod ID. The new Mod ID applies to **42.23 and newer**. Both come from the same Workshop item.
 
@@ -44,6 +44,55 @@ Nothing extra appears in the Mod list. There is no second Mod to enable or remov
 
 !!! question "Why does the Workshop page list only the old ID?"
     The old ID works on every build the Mod supports. On 42.19 to 42.22 it is the Mod's ID. On 42.23+ the game recognises it as the former name even though it is an invalid ID format. A 42.22 server does not know the new ID.
+
+### Version Folder Structure
+
+This is the approach used for Nox's Mods. It is not the only way to handle a Mod ID change. It is shared here for reference.
+
+One Mod folder serves both ID formats. `common/` holds the content used by every build. Each version folder holds its own `mod.info`:
+
+```
+ExampleMod/
+    common/
+        media/
+            lua/
+                client/
+                server/
+                shared/
+            textures/
+    42/
+        mod.info
+        poster.png
+        icon.png
+    42.23/
+        mod.info
+        poster.png
+        icon.png
+```
+
+`42/mod.info` keeps the old ID:
+
+```ini
+name=Example Mod
+id=[B42]ExampleMod
+versionMin=42.19.0
+versionMax=42.22
+```
+
+`42.23/mod.info` gives the new ID and names the old one:
+
+```ini
+name=Example Mod
+id=ExampleModB42
+renamedFromId=[B42]ExampleMod
+versionMin=42.23.0
+```
+
+Findings from testing:
+
+- The game reads one version folder together with `common/`. A version folder does not inherit from another version folder.
+- Another Mod that still uses the old ID, such as a helper Mod or a spare copy, takes priority for that ID. While one is installed, saves and settings do not move to the new ID.
+- Missing `media/AnimSets` or `media/actiongroups` folders logged errors. In Nox's Mods each version folder and `common/` has both, each holding a small placeholder file.
 
 ## What You Need to Do
 
@@ -93,51 +142,6 @@ If your Mod works with one of the Mods above:
     ```
 
 3. **`loadModAfter=`, `loadModBefore=` and `incompatible=`:** List both IDs. In testing on 42.23, these lines did not recognise an old ID.
-
-### Renaming Your Own Mod
-
-One Mod folder can serve both ID formats through version folders. `common/` holds the content used by every build. Each version folder holds its own `mod.info`:
-
-```
-ExampleMod/
-    common/
-        media/
-            lua/
-                client/
-                server/
-                shared/
-            textures/
-    42/
-        mod.info
-        poster.png
-        icon.png
-    42.23/
-        mod.info
-        poster.png
-        icon.png
-```
-
-`42/mod.info` keeps the old ID:
-
-```ini
-name=Example Mod
-id=[B42]ExampleMod
-versionMin=42.19.0
-versionMax=42.22
-```
-
-`42.23/mod.info` gives the new ID and names the old one:
-
-```ini
-name=Example Mod
-id=ExampleModB42
-renamedFromId=[B42]ExampleMod
-versionMin=42.23.0
-```
-
-- The game reads one version folder together with `common/`. A version folder does not inherit from another version folder.
-- Do not ship or keep another Mod that still uses the old ID, such as a helper Mod or a spare copy. While one is installed, the game uses it for the old ID. Saves and settings do not move to the new ID.
-- Give each version folder and `common/` a `media/AnimSets` folder plus a `media/actiongroups` folder, each holding a small placeholder file. Missing folders logged errors in testing.
 
 ---
 
