@@ -20,9 +20,9 @@ A Mod that has not been updated may show errors on 42.23. Some features or setti
 | Auto-Drink Expanded | `[B42]AutoDrinkExpanded` | `ObNoxAutoDrinkExpandedB42` | Updated |
 | Auto-Drunk | `[B42]AutoDrunk` | `ObNoxAutoDrunkB42` | Updated |
 | Sidebar Drawer | `[B42]SidebarDrawer` | `ObNoxSidebarDrawerB42` | Updated |
-| NPC Tiles | `[B42]NPCTiles` | `ObNoxNPCTilesB42` | Yet to be Updated |
-| Dynamic Challenges & Leaderboard | `[B42]DailyChallengeSystem` | `ObNoxDynamicChallengesB42` | Yet to be Updated |
-| XP Ranks | `[B42]XPRanks` | `ObNoxXPRanksB42` | Yet to be Updated |
+| NPC Tiles | `[B42]NPCTiles` | `ObNoxNPCTilesB42` | Updated |
+| Dynamic Challenges & Leaderboard | `[B42]DailyChallengeSystem` | `ObNoxDynamicChallengesB42` | Updated |
+| XP Ranks | `[B42]XPRanks` | `ObNoxXPRanksB42` | Updated |
 
 
 
