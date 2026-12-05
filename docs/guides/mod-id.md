@@ -96,19 +96,28 @@ If your Mod works with one of the Mods above:
 
 ### Renaming Your Own Mod
 
-One Mod folder can serve both ID formats through version folders:
+One Mod folder can serve both ID formats through version folders. `common/` holds the content used by every build. Each version folder holds its own `mod.info`:
 
 ```
 ExampleMod/
     common/
         media/
+            lua/
+                client/
+                server/
+                shared/
+            textures/
     42/
         mod.info
+        poster.png
+        icon.png
     42.23/
         mod.info
+        poster.png
+        icon.png
 ```
 
-`common/` holds the content used by every build. `42/mod.info` keeps the old ID:
+`42/mod.info` keeps the old ID:
 
 ```ini
 name=Example Mod
