@@ -4,6 +4,8 @@ The 42.23 Pre-Release Build changes how Mods read and write files. This page cov
 
 **42.22.2 Stable** is not affected by these changes. The updated Mods work on both versions.
 
+Some Mods also have a new Mod ID. See **[Mod ID Changes](mod-id.md)**.
+
 ---
 
 ## Shared Files and Nox Core

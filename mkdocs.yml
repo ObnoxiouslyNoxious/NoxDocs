@@ -123,5 +123,6 @@ nav:
           - "Project Calcoid": documentation/tools/project-calcoid.md
           - "PZ Log Viewer": documentation/tools/pz-log-viewer.md
   - Guides:
-      - "42.23 Changes": guides/nox-core.md
+      - "42.23 Changes: Nox Core": guides/nox-core.md
+      - "42.23 Changes: Mod IDs": guides/mod-id.md
   - Credits: credits.md
