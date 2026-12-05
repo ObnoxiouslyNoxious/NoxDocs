@@ -149,7 +149,7 @@ In **Options > Mods > Livestock Traders**:
 
 | Build | SP | Hosted MP | Dedicated MP |
 |:---:|:---:|:---:|:---:|
-| 42.20+ | ✅ | ✅ | ✅ |
+| 42.19+ | ✅ | ✅ | ✅ |
 | 41 | ❌ | ❌ | ❌ |
 
 !!! success "Is this Mod safe to add to or remove from existing Saves?"
