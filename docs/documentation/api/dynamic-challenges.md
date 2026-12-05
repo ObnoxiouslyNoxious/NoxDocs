@@ -2,7 +2,7 @@
 
 ## Dynamic Challenges API
 
-[Dynamic Challenges & Leaderboard](../../mods/daily-challenge-system.md) (DCS) exposes a versioned API (`DCS_ChallengeAPI`, version 1, DCS 2.0.0 and later) for other Mods to read Challenge progress and react to Challenge events. Anything not listed here (DCS globals such as `DCS_Server`, `DCS_Sync` and `DCS_Store`, or its ModData) is internal and may change without notice.
+[Dynamic Challenges & Leaderboard](../../mods/dynamic-challenges.md) (DCS) exposes a versioned API (`DCS_ChallengeAPI`, version 1, DCS 2.0.0 and later) for other Mods to read Challenge progress and react to Challenge events. Anything not listed here (DCS globals such as `DCS_Server`, `DCS_Sync` and `DCS_Store`, or its ModData) is internal and may change without notice.
 
 ---
 

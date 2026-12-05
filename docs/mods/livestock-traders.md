@@ -142,7 +142,7 @@ In **Options > Mods > Livestock Traders**:
 | Mod | What It Adds |
 |:---|:---|
 | [NPC Tiles](npc-tiles.md) (required) | Provides the Trader characters and Tile Placement |
-| [Dynamic Challenges & Leaderboard](daily-challenge-system.md) (optional) | Adds Tokens as a Currency option, synchronises Trader Rotations and gates Trader Map Markers by Challenge completion |
+| [Dynamic Challenges & Leaderboard](dynamic-challenges.md) (optional) | Adds Tokens as a Currency option, synchronises Trader Rotations and gates Trader Map Markers by Challenge completion |
 | [XP Ranks](xp-ranks.md) (optional) | Adds minimum Rank requirements for Buying or Selling each listing in the Shop Editor |
 
 ## Compatibility

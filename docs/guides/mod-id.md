@@ -16,10 +16,10 @@ A Mod that has not been updated may show errors on 42.23. Some features or setti
 
 | Mod | ID on 42.19 to 42.22 | ID on 42.23+ | Status |
 |:---|:---|:---|:---|
-| Auto-Drink Revert | `[B42.19]AutoDrinkRevert` | `ObNoxAutoDrinkRevertB42` | Yet to be Updated |
-| Auto-Drink Expanded | `[B42]AutoDrinkExpanded` | `ObNoxAutoDrinkExpandedB42` | Yet to be Updated |
-| Auto-Drunk | `[B42]AutoDrunk` | `ObNoxAutoDrunkB42` | Yet to be Updated |
-| Sidebar Drawer | `[B42]SidebarDrawer` | `ObNoxSidebarDrawerB42` | Yet to be Updated |
+| Auto-Drink Revert | `[B42.19]AutoDrinkRevert` | `ObNoxAutoDrinkRevertB42` | Updated |
+| Auto-Drink Expanded | `[B42]AutoDrinkExpanded` | `ObNoxAutoDrinkExpandedB42` | Updated |
+| Auto-Drunk | `[B42]AutoDrunk` | `ObNoxAutoDrunkB42` | Updated |
+| Sidebar Drawer | `[B42]SidebarDrawer` | `ObNoxSidebarDrawerB42` | Updated |
 | NPC Tiles | `[B42]NPCTiles` | `ObNoxNPCTilesB42` | Yet to be Updated |
 | Dynamic Challenges & Leaderboard | `[B42]DailyChallengeSystem` | `ObNoxDynamicChallengesB42` | Yet to be Updated |
 | XP Ranks | `[B42]XPRanks` | `ObNoxXPRanksB42` | Yet to be Updated |
@@ -37,10 +37,17 @@ On 42.23 the game recognises the old ID as the same Mod:
 
 - **Saves:** A save that lists the old ID loads the Mod. The save then records the new ID.
 - **Servers:** A `Mods=` line that lists the old ID loads the Mod. The game rewrites that line with the new ID.
-- **Other Mods:** A Mod with `require=` set to the old ID still loads.
+- **Other Mods:** A Mod with `require=` set to the old ID still loads. The 42.23 Mod screens do not recognise the old ID yet.
 - **Settings:** Existing settings are read until the Mod saves new ones in its own folder. Progress stored in the save stays in the save.
 
 Nothing extra appears in the Mod list. There is no second Mod to enable or remove.
+
+!!! warning "A dependency shows red on 42.23?"
+    1. Enable the renamed Mod yourself.
+    2. Enable the Mod that needs it. Its dependency still shows red.
+    3. Press **Accept** on the Mods screen.
+
+    On the Load Order screen **Accept** is greyed out. Press **Back** instead. Do not press **Auto** because it removes both Mods from the list.
 
 !!! question "Why does the Workshop page list only the old ID?"
     The old ID works on every build the Mod supports. On 42.19 to 42.22 it is the Mod's ID. On 42.23+ the game recognises it as the former name even though it is an invalid ID format. A 42.22 server does not know the new ID.
@@ -127,7 +134,7 @@ A new server on 42.19 to 42.22 uses the old ID in `Mods=`. A new server on 42.23
 
 If your Mod works with one of the Mods above:
 
-1. **`require=`:** The old ID works on every build. On 42.23+ it resolves to the new ID.
+1. **`require=`:** The old ID still loads on every build. On 42.23+ the Mod screens show it as a missing dependency. To avoid this, require the new ID in a `42.23/mod.info`. Your Mod's content then belongs in `common/`.
 2. **Checking whether a Mod is enabled:** The active ID differs between builds. Accept both:
 
     ```lua

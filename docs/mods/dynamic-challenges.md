@@ -2,11 +2,11 @@
 
 <div class="mod-hero" markdown>
 
-![Dynamic Challenges & Leaderboard](../assets/img/mods/steam/daily-challenge-system/preview.gif){ .mod-icon }
+![Dynamic Challenges & Leaderboard](../assets/img/mods/steam/dynamic-challenges/preview.gif){ .mod-icon }
 
 [:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3752111970){ .md-button .md-button--primary target="_blank" }
 
-![Dynamic Challenges & Leaderboard badge](../assets/img/mods/steam/daily-challenge-system/badge.svg){ .mod-badge .off-glb }
+![Dynamic Challenges & Leaderboard badge](../assets/img/mods/steam/dynamic-challenges/badge.svg){ .mod-badge .off-glb }
 
 </div>
 
@@ -23,7 +23,7 @@ Dynamic Challenges & Leaderboard (DCS) adds 7 new Challenges to every Rotation, 
 ## Gallery
 
 <div class="gallery-grid" markdown>
-![Dynamic Challenges & Leaderboard screenshot 1](../assets/img/mods/steam/daily-challenge-system/1.gif) ![Dynamic Challenges & Leaderboard screenshot 2](../assets/img/mods/steam/daily-challenge-system/2.jpg) ![Dynamic Challenges & Leaderboard screenshot 3](../assets/img/mods/steam/daily-challenge-system/3.jpg) ![Dynamic Challenges & Leaderboard screenshot 4](../assets/img/mods/steam/daily-challenge-system/4.jpg) ![Dynamic Challenges & Leaderboard screenshot 5](../assets/img/mods/steam/daily-challenge-system/5.jpg) ![Dynamic Challenges & Leaderboard screenshot 6](../assets/img/mods/steam/daily-challenge-system/6.jpg) ![Dynamic Challenges & Leaderboard screenshot 7](../assets/img/mods/steam/daily-challenge-system/7.jpg) ![Dynamic Challenges & Leaderboard screenshot 8](../assets/img/mods/steam/daily-challenge-system/8.jpg)
+![Dynamic Challenges & Leaderboard screenshot 1](../assets/img/mods/steam/dynamic-challenges/1.gif) ![Dynamic Challenges & Leaderboard screenshot 2](../assets/img/mods/steam/dynamic-challenges/2.jpg) ![Dynamic Challenges & Leaderboard screenshot 3](../assets/img/mods/steam/dynamic-challenges/3.jpg) ![Dynamic Challenges & Leaderboard screenshot 4](../assets/img/mods/steam/dynamic-challenges/4.jpg) ![Dynamic Challenges & Leaderboard screenshot 5](../assets/img/mods/steam/dynamic-challenges/5.jpg) ![Dynamic Challenges & Leaderboard screenshot 6](../assets/img/mods/steam/dynamic-challenges/6.jpg) ![Dynamic Challenges & Leaderboard screenshot 7](../assets/img/mods/steam/dynamic-challenges/7.jpg) ![Dynamic Challenges & Leaderboard screenshot 8](../assets/img/mods/steam/dynamic-challenges/8.jpg)
 </div>
 
 ## Features
@@ -60,7 +60,14 @@ By default all 7 Challenges refresh together at Midnight UTC. The Rotation lengt
 
 In Multiplayer, data is tied to the Player's username. In Singleplayer, it is tied to the Save and Character. Progress persists through restarts. Whether the Wallet and Challenge Earnings survive death is set by **Wallet persists through Death** and **Challenge Earnings persist through Death**. Streaks and Challenge progress carry across deaths in Multiplayer but reset with a new Character in Singleplayer, unless **Challenge Progress persists through Death** is on.
 
-Admins can export and restore all Mod data with the in-game backup system (exported to `Zomboid/Lua/DailyChallengeSystem`).
+Admins can export and restore all Mod data with the in-game backup system. Backups are saved in a folder for each server:
+
+| Build | Backup Folder |
+|:---|:---|
+| 42.19 to 42.22 | `Zomboid/Lua/DailyChallengeSystem/<ServerName>/` |
+| 42.23 onwards | `Zomboid/mod_storage/obnoxdynamicchallengesb42/DailyChallengeSystem/<ServerName>/` |
+
+On 42.23 older backups remain in the `Zomboid/Lua` folder. New backups are saved in the `Zomboid/mod_storage/obnoxdynamicchallengesb42` folder. Backups made on 42.23 are not visible on earlier Builds.
 
 ### Streak Levels
 
@@ -111,7 +118,7 @@ Right-click the Sidebar Icon and choose **DCS Admin Menu** (Admin access is need
 | Remove Player from Leaderboard | Removes one Player (for example a banned cheater) from every Leaderboard category |
 | Open Vendor Shop | Opens the Vendor Shop. Purchases and sales still need a nearby Vendor unless **Enforce Vendor Proximity** is off |
 | Edit Shop Items | Opens the Vendor Editor to turn Items on or off, set prices and stock ranges, pin Items and save Presets |
-| Backup DCS Data | Exports all DCS data to a backup file in `Zomboid/Lua/DailyChallengeSystem` |
+| Backup DCS Data | Exports all DCS data to a backup file |
 | Load DCS Data from Backup | Imports DCS data from a backup file, replacing the current data |
 | Debug Logging | Singleplayer: **Enable Debug Logging** / **Disable Debug Logging**. Multiplayer: opens the Debug Logging page to enable it for selected Players. See [Debug Logging](#debug-logging) |
 | Teleport to Vendors | Teleports to the current Vendor Locations |

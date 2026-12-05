@@ -31,7 +31,7 @@ Rank XP is completely independent of Traits, Professions, Skill Books and Sandbo
 - **Item Rarity:** Items sit in 3 Rarity tiers: Common, Uncommon and Rare. Low Ranks lean towards Common Items, middle Ranks towards Uncommon and high Ranks towards Rare (see [Reward Settings](#reward-settings))
 - **XP Categories:** Every vanilla Skill feeds one of six categories, mirroring the game's own Skills panel: Combat - Melee, Combat - Firearms, Crafting, Farming, Physical and Survival. Zombie Kills award XP separately, feeding both their Combat category and a Zombie Kill total
 - **Rank Leaderboard:** Compete for the highest Rank, filtered by Overall, Zombie Kills, Combat - Firearms, Combat - Melee, Crafting, Farming, Physical, Survival, Time Survived and Travel
-- **Dynamic Challenges:** With [Dynamic Challenges & Leaderboard](daily-challenge-system.md) installed, Players earn extra XP for completing Challenges and keeping a Streak. The Leaderboard also gains a Dynamic Challenges section
+- **Dynamic Challenges:** With [Dynamic Challenges & Leaderboard](dynamic-challenges.md) installed, Players earn extra XP for completing Challenges and keeping a Streak. The Leaderboard also gains a Dynamic Challenges section
 - **Toast Notifications:** A notification for each new Rank and each Reward Box
 - **Persistence:** In Singleplayer, Rank and Rank XP belong to the Character. Dead Characters stay on the Leaderboard (Hall of Fame). In Multiplayer, they belong to the Player's username: a new Character picks up where the last one left off
 - **Admin Tools:** View and edit Rewards, add XP, exclude a Player from the Leaderboard, set a Player's Rank and back up or reload every Player's XP and Ranks between wipes
@@ -82,6 +82,15 @@ Right-click the XP Ranks Sidebar Icon to open the **XP Ranks Admin Menu** (Admin
 | Edit Reward Items | Edits the Reward Box Items and their Rarity |
 | Backup XP Ranks Data | Saves every Player's XP and Ranks to a backup file, for carrying them across server wipes |
 | Load Data from Backup | Restores XP and Ranks from a backup file |
+
+Backups are saved in a folder for each server:
+
+| Build | Backup Folder |
+|:---|:---|
+| 42.19 to 42.22 | `Zomboid/Lua/XPRanks/<ServerName>/` |
+| 42.23 onwards | `Zomboid/mod_storage/obnoxxpranksb42/XPRanks/<ServerName>/` |
+
+On 42.23 older backups remain in the `Zomboid/Lua` folder. New backups are saved in the `Zomboid/mod_storage/obnoxxpranksb42` folder. Backups made on 42.23 are not visible on earlier Builds.
 
 ### Rank Settings
 
@@ -164,7 +173,7 @@ In Options > Mods > XP Ranks:
 
 | Mod | What It Adds |
 |:---|:---|
-| [Dynamic Challenges & Leaderboard](daily-challenge-system.md) | Rank XP for completing Challenges, completing every Challenge in a Rotation, keeping a Streak and finishing a full Streak cycle (amounts set in DCS Settings). A Dynamic Challenges Leaderboard section. Dynamic Challenges Vendor Items can require a minimum Rank |
+| [Dynamic Challenges & Leaderboard](dynamic-challenges.md) | Rank XP for completing Challenges, completing every Challenge in a Rotation, keeping a Streak and finishing a full Streak cycle (amounts set in DCS Settings). A Dynamic Challenges Leaderboard section. Dynamic Challenges Vendor Items can require a minimum Rank |
 | [Efficiency Skill Mod 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3374408921){target="_blank"}, [Combat Mastering Skill](https://steamcommunity.com/sharedfiles/filedetails/?id=3435985650){target="_blank"}, [Toughness Skill](https://steamcommunity.com/sharedfiles/filedetails/?id=3545533939){target="_blank"} | XP from these Skills counts towards Rank XP, with its own yield in [XP Settings](#xp-settings) |
 
 Each integration becomes available when both Mods are enabled.

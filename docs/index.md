@@ -49,8 +49,8 @@ Mod Information including Overview, Features, Mechanics, Settings, Compatibility
 
     Contains 532 placeable human NPC Tiles for Singleplayer and Multiplayer Admins. Includes an 'NPC Tile Placer' script and exposes a public API for Mod Integration.
 
--   ![Dynamic Challenges & Leaderboard](assets/img/mods/steam/daily-challenge-system/preview.gif){ .card-thumb }
-    **[Dynamic Challenges & Leaderboard](mods/daily-challenge-system.md)**
+-   ![Dynamic Challenges & Leaderboard](assets/img/mods/steam/dynamic-challenges/preview.gif){ .card-thumb }
+    **[Dynamic Challenges & Leaderboard](mods/dynamic-challenges.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
 
     Every Rotation brings 7 new Challenges, drawn from over 100,000 definitions. Earn Currency, keep a Streak, spend it at the Vendors and climb the Leaderboard. Includes a public API for Mod Integration.

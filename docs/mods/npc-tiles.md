@@ -76,7 +76,7 @@ Other Build 42 Mods can place and manage persistent NPC Tiles from server-side c
 
 | Mod | What It Adds |
 |:---|:---|
-| [Dynamic Challenges & Leaderboard](daily-challenge-system.md) | The Quest, Visit and Vendor markers can be NPC Characters (the NPC Tile option of each Object Marker setting in DCS Settings) |
+| [Dynamic Challenges & Leaderboard](dynamic-challenges.md) | The Quest, Visit and Vendor markers can be NPC Characters (the NPC Tile option of each Object Marker setting in DCS Settings) |
 
 Each integration becomes available when both Mods are enabled.
 

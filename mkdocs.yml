@@ -79,7 +79,7 @@ nav:
       - "Zombies Have Ammo": mods/zombies-have-ammo.md
       - "Random Spawn Locations": mods/random-spawn-locations.md
       - "NPC Tiles": mods/npc-tiles.md
-      - "Dynamic Challenges & Leaderboard": mods/daily-challenge-system.md
+      - "Dynamic Challenges & Leaderboard": mods/dynamic-challenges.md
       - "XP Ranks": mods/xp-ranks.md
       - "DeadSplit": mods/deadsplit.md
       - "Livestock Traders": mods/livestock-traders.md
