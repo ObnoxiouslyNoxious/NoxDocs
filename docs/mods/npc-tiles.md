@@ -51,6 +51,15 @@ Mods=[B42]NPCTiles
 WorkshopItems=3759853561
 ```
 
+### Mod ID
+
+| Build | Mod ID |
+|:---|:---|
+| 42.19 to 42.22 | `[B42]NPCTiles` |
+| 42.23 onwards | `ObNoxNPCTilesB42` |
+
+The `.ini` example above uses the old ID. On 42.23 the game accepts it and rewrites the `Mods=` line with the new ID. A 42.22 server does not know the new ID. See [Mod ID Changes](../guides/mod-id.md).
+
 ## Mechanics
 
 Right-click anywhere in the World and select **Place NPC Tile** or **Place NPC Container Tile** from the Context menu. Confirm the placement location, then choose a creator tab and (where available) a category tab before selecting the NPC Tile to place. The picker also offers an optional Shadow under the Tile.

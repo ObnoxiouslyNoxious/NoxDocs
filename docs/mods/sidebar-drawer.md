@@ -60,6 +60,15 @@ Mods=[B42]SidebarDrawer
 WorkshopItems=3800957566
 ```
 
+### Mod ID
+
+| Build | Mod ID |
+|:---|:---|
+| 42.19 to 42.22 | `[B42]SidebarDrawer` |
+| 42.23 onwards | `ObNoxSidebarDrawerB42` |
+
+The `.ini` example above uses the old ID. On 42.23 the game accepts it and rewrites the `Mods=` line with the new ID. A 42.22 server does not know the new ID. See [Mod ID Changes](../guides/mod-id.md).
+
 ## Configuration
 
 Open **Options > Mods > Sidebar Drawer** to change the client-side display settings.

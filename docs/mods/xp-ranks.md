@@ -59,6 +59,15 @@ Mods=[B42]XPRanks
 WorkshopItems=3799796873
 ```
 
+### Mod ID
+
+| Build | Mod ID |
+|:---|:---|
+| 42.19 to 42.22 | `[B42]XPRanks` |
+| 42.23 onwards | `ObNoxXPRanksB42` |
+
+The `.ini` example above uses the old ID. On 42.23 the game accepts it and rewrites the `Mods=` line with the new ID. A 42.22 server does not know the new ID. See [Mod ID Changes](../guides/mod-id.md).
+
 ### Getting Started
 
 - **Players:** The XP Ranks Sidebar Icon opens the Rank panel and the Leaderboard.

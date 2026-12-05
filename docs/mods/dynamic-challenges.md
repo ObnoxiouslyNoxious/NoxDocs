@@ -93,6 +93,15 @@ Mods=[B42]DailyChallengeSystem
 WorkshopItems=3752111970
 ```
 
+### Mod ID
+
+| Build | Mod ID |
+|:---|:---|
+| 42.19 to 42.22 | `[B42]DailyChallengeSystem` |
+| 42.23 onwards | `ObNoxDynamicChallengesB42` |
+
+The `.ini` example above uses the old ID. On 42.23 the game accepts it and rewrites the `Mods=` line with the new ID. A 42.22 server does not know the new ID. See [Mod ID Changes](../guides/mod-id.md).
+
 ### Getting Started
 
 - **Players:** Hold **M** for the Radial Menu, click the Sidebar Icon, or set a hotkey in Options > Mods to open the Dynamic Challenges panel.

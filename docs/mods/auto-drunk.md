@@ -78,6 +78,15 @@ WorkshopItems=3792888505
 
 Auto-Drink Expanded and Auto-Drink Revert are optional. All three Auto-Drink Mods can be installed separately or together.
 
+### Mod ID
+
+| Build | Mod ID |
+|:---|:---|
+| 42.19 to 42.22 | `[B42]AutoDrunk` |
+| 42.23 onwards | `ObNoxAutoDrunkB42` |
+
+The `.ini` example above uses the old ID. On 42.23 the game accepts it and rewrites the `Mods=` line with the new ID. A 42.22 server does not know the new ID. See [Mod ID Changes](../guides/mod-id.md).
+
 ## Configuration
 
 Click the Auto-Drink Sidebar Icon to open the Settings Window. Auto-Drunk's settings appear in the **Auto-Drunk** tab. **Save** applies changes to the active Player or Character.
