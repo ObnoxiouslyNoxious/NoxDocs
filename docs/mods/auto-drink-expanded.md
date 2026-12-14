@@ -49,7 +49,14 @@ Pure Water remains available through the vanilla Water behaviour when the **Enab
 
 The shared dispatcher coordinates Auto-Drink Expanded, Auto-Drunk, Auto-Drink Revert and the vanilla Water fallback. One provider handles each Auto-Drink cycle. The Server validates the Player's Settings, handles drinking and synchronises Fluid Containers in Multiplayer.
 
-Player preferences are stored by username in world ModData and restored through relogs and Server restarts. Settings Preset Files are local to the installation. The Settings Window position and Sidebar Icon mode, position and scale are also saved locally under `Zomboid/Lua/AutoDrink/`.
+Player preferences are stored by username in world ModData and restored through relogs and Server restarts. Settings Preset Files are local to the installation. The Settings Window position and Sidebar Icon mode, position and scale are also saved locally, written by Nox Core:
+
+| Build | Settings Window and Sidebar Icon | Settings Preset File |
+|:---|:---|:---|
+| 42.19 to 42.22 | `Zomboid/Lua/AutoDrink/` | `Zomboid/Lua/AutoDrink/ADE_Settings.txt` |
+| 42.23 onwards | `Zomboid/mod_storage/obnoxcoreb42/AutoDrink/` | `Zomboid/mod_storage/obnoxautodrinkexpandedb42/AutoDrink/ADE_Settings.txt` |
+
+On 42.23 files already in `Zomboid/Lua` are read until a copy is saved in the new folder. A Settings Preset File saved on 42.23 is not visible on earlier Builds.
 
 ## Installation
 

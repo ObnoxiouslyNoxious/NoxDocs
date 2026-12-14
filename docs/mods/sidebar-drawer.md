@@ -45,7 +45,14 @@ Compatible Mod Icons always belong to the Drawer. Vanilla Icons remain in the Si
 
 The Drawer preserves the original Buttons, allowing their existing interactions to continue working. Open Icons match the current vanilla Sidebar Icon size. If that size changes mid-game, Sidebar Drawer rebuilds the layout.
 
-The Mod stores the Drawer state, selected vanilla Icons, Icon order and each layout direction's page position locally in `Zomboid/Lua/SidebarDrawer/SBD_DrawerLayout.txt`. The settings persist across Saves and Servers on that installation.
+The Mod stores the Drawer state, selected vanilla Icons, Icon order and each layout direction's page position locally. The settings persist across Saves and Servers on that installation.
+
+| Build | Layout File |
+|:---|:---|
+| 42.19 to 42.22 | `Zomboid/Lua/SidebarDrawer/SBD_DrawerLayout.txt` |
+| 42.23 onwards | `Zomboid/mod_storage/obnoxsidebardrawerb42/SBD_DrawerLayout.txt` |
+
+On 42.23 a layout file already in `Zomboid/Lua` is read until Sidebar Drawer saves its own copy. A layout saved on 42.23 is not visible on earlier Builds.
 
 ## Installation
 

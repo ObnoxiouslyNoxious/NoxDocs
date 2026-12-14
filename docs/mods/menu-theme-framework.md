@@ -62,7 +62,14 @@ While a Theme is active, MTF switches **Do Video Effects** off on the Title Menu
 
 Background Images scale to cover and centre on the screen. Build 42 gives Lua no access to shader, blur or colour effects. Bake those effects into the Image itself. Themes with custom Bink Video require Build 42.22 or later. Each Video clip uses a separate Sound file because the base game does not play Bink Video audio. Themes can loop one clip or sequence several clips with an optional fade through black.
 
-MTF keeps Settings locally, with a separate `MTF_Settings.txt` file for each Theme under `Zomboid/Lua/MenuThemeFramework/`. Music Volume, Video Sound Volume, UI Sound Volume, Hide Main Menu Logo and the Music Widget's Settings are shared by every Theme in `MTF_Shared.txt`.
+MTF keeps Settings locally, with a separate `MTF_Settings.txt` file for each Theme. Music Volume, Video Sound Volume, UI Sound Volume, Hide Main Menu Logo and the Music Widget's Settings are shared by every Theme in `MTF_Shared.txt`.
+
+| Build | Settings Folder |
+|:---|:---|
+| 42.19 to 42.22 | `Zomboid/Lua/MenuThemeFramework/` |
+| 42.23 onwards | `Zomboid/mod_storage/obnoxmenuthemeframeworkb42/` |
+
+On 42.23 Settings already in `Zomboid/Lua` are read until MTF saves its own copy. Settings saved on 42.23 are not visible on earlier Builds.
 
 ## Installation
 
@@ -168,7 +175,7 @@ Only one Theme runs at a time. The Theme dropdown in the Menu Theme Settings win
     No. Custom Bink Video requires Build 42.22 or later. MTF supports Build 42.19 and later. Themes can provide a still frame when Video playback is unavailable or disabled.
 
 !!! question "Where Are Settings Saved?"
-    MTF stores Settings locally under `Zomboid/Lua/MenuThemeFramework/`, with a separate `<theme folder>/MTF_Settings.txt` file for each Theme.
+    MTF stores Settings locally under `Zomboid/Lua/MenuThemeFramework/` on 42.19 to 42.22 and under `Zomboid/mod_storage/obnoxmenuthemeframeworkb42/` on 42.23 onwards, with a separate `<theme folder>/MTF_Settings.txt` file for each Theme.
 
 ## Changelog
 

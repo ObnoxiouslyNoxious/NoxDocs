@@ -49,7 +49,14 @@ With **Fixed Volume** selected, the Mod drinks the chosen millilitre amount rega
 
 Eligible Containers hold Alcohol and contain no Hazardous, Industrial or Poison Fluids. Tainted Water is never consumed. When the Master Toggle is on, eligible Alcohol Containers are enabled by default. Use the Context Menu to exclude a particular Container or include it again.
 
-The Server handles drinking and synchronises Fluid Containers in Multiplayer. Player preferences are saved by username in world ModData and restored after relogs and Server restarts. The Settings Window position and Sidebar Icon mode, position and scale are saved locally under `Zomboid/Lua/AutoDrink/`.
+The Server handles drinking and synchronises Fluid Containers in Multiplayer. Player preferences are saved by username in world ModData and restored after relogs and Server restarts. The Settings Window position and Sidebar Icon mode, position and scale are saved locally by Nox Core:
+
+| Build | Settings Folder |
+|:---|:---|
+| 42.19 to 42.22 | `Zomboid/Lua/AutoDrink/` |
+| 42.23 onwards | `Zomboid/mod_storage/obnoxcoreb42/AutoDrink/` |
+
+On 42.23 files already in `Zomboid/Lua` are read until a copy is saved in the new folder. Settings saved on 42.23 are not visible on earlier Builds.
 
 ### Alcohol Effects on Moodles
 

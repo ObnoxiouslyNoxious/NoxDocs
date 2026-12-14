@@ -268,7 +268,14 @@ Both options are in the game's Mod Options screen under **Random Spawn Locations
     Yes. Changes made in the Random Spawn Admin Menu and applied with **Apply** take effect immediately and are sent to every Client.
 
 !!! question "Where does the server save the Spawn Filter?"
-    In `Zomboid\Lua\RandomSpawnLocations\Server\<ServerName>\`, one folder for each Server. A computer running several Servers keeps a separate Spawn Filter for each. Existing Servers keep their selection: the file is copied across automatically on the first server start, and the old file is left where it is and no longer read.
+    The Spawn Filter is saved in a folder for each Build.
+
+    | Build | Spawn Filter Folder |
+    |:---|:---|
+    | 42.19 to 42.22 | `Zomboid/Lua/RandomSpawnLocations/Server/<ServerName>/` |
+    | 42.23 onwards | `Zomboid/mod_storage/randomspawnlocations/Server/<ServerName>/` |
+
+    The game saves one folder for each Server. A computer running several Servers keeps a separate Spawn Filter for each. Existing Servers keep their selection: the file is copied across automatically on the first server start, and the old file is left where it is and no longer read.
 
 !!! question "Why can't Next be pressed on the 'Select Spawn Location' screen?"
     Next is disabled while the Random Spawn Locations panel is open or while the selection is not valid. Pick at least one Preset or Type. The tooltip on Next explains what is missing.
