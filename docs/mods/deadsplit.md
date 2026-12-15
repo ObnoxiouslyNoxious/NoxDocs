@@ -57,7 +57,7 @@ The Timer stops when:
 
 ### Submitting to Speedrun.com
 
-1. Open the Pause Menu and select **Export Speedrun**. DeadSplit packages the Run into a scrambled `run.txt` file, saved to `Zomboid/Lua/DeadSplit/Runs/<Category>/<Sub-Category>/<RunID>/run.txt`.
+1. Open the Pause Menu and select **Export Speedrun**. DeadSplit packages the Run into a scrambled `run.txt` file, saved to `Zomboid/mod_storage/deadsplitb42/Runs/<Category>/<Sub-Category>/<RunID>/run.txt`.
 2. Press **SUBMIT RUN FILE** to open the PZ Speedrun Upload Portal (PZ-SUP) and upload the `run.txt` file.
 3. PZ-SUP gives a 7-character **DeadSplit Verification Key**. Include it in the description of the Speedrun.com submission, linking the two.
 
@@ -107,11 +107,10 @@ Right-click the DeadSplit panel for quick options: UI Settings, Show Category Ti
 
 | Build | SP | Hosted MP | Dedicated MP |
 |:---:|:---:|:---:|:---:|
-| 42.22+ | ✅ | ❌ | ❌ |
-| 41 | ❌ | ❌ | ❌ |
+| 42.23.0+ | ✅ | ❌ | ❌ |
 
 !!! note "Run Submissions"
-    Build 42 Run submissions need the most recent Stable Build. A Build 41.78 Legacy version is in development for Build 41 submissions.
+    Build 42 Run submissions need the most recent Stable Build.
 
 !!! success "Is this Mod safe to add to or remove from existing Saves?"
     Yes, at any time. It does not change any vanilla game files.
@@ -128,7 +127,7 @@ Right-click the DeadSplit panel for quick options: UI Settings, Show Category Ti
     No. LiveSplit Mode is optional. DeadSplit's own Timer and Splits work without it.
 
 !!! question "Where is the exported Run?"
-    `Zomboid/Lua/DeadSplit/Runs/<Category>/<Sub-Category>/<RunID>/run.txt`.
+    `Zomboid/mod_storage/deadsplitb42/Runs/<Category>/<Sub-Category>/<RunID>/run.txt`.
 
 ## Credits
 
