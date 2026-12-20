@@ -45,7 +45,7 @@ Without a fix, moving a window or changing a Patch Notes setting in one Mod woul
 
 ### Nox Core
 
-**[Nox Core](../documentation/nox-core.md)** (`ObNoxCoreB42`) is a small framework holding shared UI settings, helper scripts and cross-Mod systems.
+**[Nox Core](../documentation/nox-core.md)** (`ObNoxCoreB42`) is a small utility library holding shared UI settings, helper scripts and cross-Mod systems.
 
 Nox Core is currently included inside Mods **and** uploaded as its own Workshop item until 31st March 2027.
 
@@ -90,7 +90,7 @@ Nox Core is currently included inside Mods **and** uploaded as its own Workshop 
 
 | Problem | Solution |
 |:---|:---|
-| **[B42] Nox Core** appears in the Mod list | Expected. It is a small framework used by updated Mods, and it loads automatically.
+| **[B42] Nox Core** appears in the Mod list | Expected. It is a small utility library used by updated Mods, and it loads automatically.
 | A setting or window position was reset | Set it again once. |
 | The server log says `required mod "..." not found`, but that Mod is listed | Something the Mod requires is missing. Check that Nox Core's Workshop ID is in `WorkshopItems=`. Players may join without a warning, with the Mod not active. |
 | A Mod shows a red dependency in the Mod list | Subscribe to the Mod named in red. For `ObNoxCoreB42`, subscribe to Nox Core. |

@@ -26,6 +26,9 @@ jobs:
       - name: Refresh each Mod's multi-badge from its Steam description
         run: python scripts/fetch_badges.py --live-only
         continue-on-error: true
+      - name: Refresh each Mod's Steam images
+        run: python scripts/fetch_steam_images.py --live-only
+        continue-on-error: true
       - run: mkdocs build
       - uses: actions/upload-pages-artifact@v3
         with:

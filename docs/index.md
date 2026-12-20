@@ -143,7 +143,7 @@ Mod Information including Overview, Features, Mechanics, Settings, Compatibility
     **[Nox Core](mods/nox-core.md)**
     <span class="pz-tag">B42</span><span class="pz-tag">SP/MP</span>
 
-    A Framework utility holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
+    A utility library holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
 
 </div>
 
@@ -161,9 +161,9 @@ Documentation for Framework Mods, API References for Mods exposing a public API 
 
 -   ![Nox Core](assets/img/cards/nox-core.png){ .card-thumb }
     **[Nox Core](documentation/nox-core.md)**
-    <span class="pz-tag">B42</span><span class="pz-tag">Framework</span>
+    <span class="pz-tag">B42</span><span class="pz-tag">Library</span>
 
-    A Framework utility holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
+    A utility library holding the shared UI, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods.
 
 -   ![Menu Theme Framework](assets/img/cards/menu-theme-framework.png){ .card-thumb }
     **[Menu Theme Framework](documentation/menu-theme-framework/index.md)**

@@ -12,7 +12,7 @@
 
 ## Overview
 
-Nox Core is a small framework holding shared UI settings, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods. On its own it adds no gameplay.
+Nox Core is a small utility library holding shared UI settings, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods. On its own it adds no gameplay.
 
 !!! tip "Looking For The Details?"
     See the [Nox Core Documentation](../documentation/nox-core.md) for each system, saved files and troubleshooting.

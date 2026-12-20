@@ -1,6 +1,6 @@
 # Nox Core
 
-Nox Core (`ObNoxCoreB42`) is a small framework holding shared UI settings, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods. On its own it adds no gameplay.
+Nox Core (`ObNoxCoreB42`) is a small utility library holding shared UI settings, helper scripts and cross-Mod systems used by ObnoxiouslyNoxious' Mods. On its own it adds no gameplay.
 
 [:fontawesome-brands-steam-symbol: Open Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=3850039665){ .md-button .md-button--primary target="_blank" }
 
